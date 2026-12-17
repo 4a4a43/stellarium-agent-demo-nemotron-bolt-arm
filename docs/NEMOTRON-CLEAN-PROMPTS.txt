@@ -1,0 +1,92 @@
+STELLARIUM AGENT / NEMOTRON 64K — COPY/PASTE PROMPT SHEET
+
+OPERATOR NOTE (do not paste): Use a dedicated local Hermes chat with Nemotron Bolt Hermes Test:64k and Terminal enabled. The chat model (nemotron-bolt-hermes-test:64k) is separate from the backend’s pinned experiment planner (nvidia-bolt-e4b-gguf-exp:q4-k-m). Use the connected Windows ARM64 demo with the owned renderer. Run in order, one section at a time; use a fresh Start fresh between guests. Experiment 6 is Preview-only and is skipped in the native demo. Run Terminal commands with the verified checkout as the working directory. These recipes assume port 3217. Runtime responses stay in ignored .local. Never copy another machine’s saved mission IDs, catalogs, credentials, or .local.
+
+PASTE ONCE — CHAT SETUP
+This chat operates the connected native Stellarium Agent. Setup only: do not move the sky; reply “Ready.” For numbered runs, display the complete audience prompt verbatim under “Full prompt,” give a one-sentence viewing cue, then execute using Terminal in this same turn. Don’t stop after the introduction or mistake a status GET for an action. Use Bash, not pwsh. Run one user-requested operation at a time. Keep the current native window, Hermes left and Stellarium right (20/80 target, subject to Hermes minimum width), Preview, menus and sidecar closed. Never restart or switch renderers to get around a failure. Use fresh readbacks and keep the final view on screen. Finish with a short “What we learned” using measured results. If execution fails, report the actual error and last verified stage; after a POST timeout check the journal and state before retrying. Never print credentials or tokens. A fact-only question does not move the sky.
+
+
+PASTE — 1. Reveal the Universe Around Us
+
+Reveal the universe around us: hide the atmosphere, show the orange galactic grid with the ground still visible, then remove the ground.
+
+Use Terminal. First verify idle live Earth on the owned renderer via GET http://127.0.0.1:3217/api/celestial/status. Then use this Bash block (120-second HTTP timeout; allow 140 seconds in Terminal):
+base=http://127.0.0.1:3217
+journal=$(python3 -c 'import uuid; print(uuid.uuid4())')
+printf 'Reveal journal: %s\n' "$journal"
+curl -fsS --max-time 120 -H 'Content-Type: application/json' --data-binary @- "$base/api/run" <<EOF
+{"demo":"celestial","scenario":"reveal","prompt":"Reveal the universe around us: hide the atmosphere, show the orange galactic grid with the ground still visible, then remove the ground.","mission":"night-sky","site":"san-jose","timeMode":"live","minAltitude":20,"journalId":"$journal"}
+EOF
+Verify the response validated Reveal and a fresh status read gives activeScenario: reveal. Read back atmosphere off, orange galactic grid on, and terrain off from the native properties. Claim transition order only if observed. Explain that the atmosphere toggle removes simulated daylight glare and the ground toggle exposes the sky below the modeled horizon, without changing time.
+
+PASTE — 2. The Sky in 190,000 Years
+
+Take me 190,000 years into the future and show me how the constellations change. Focus on the Big Dipper, play the full animation, and leave the future view on screen. Keep the red cardinal direction labels off.
+
+Use Terminal to run this foreground command with a 240-second timeout:
+python3 -u 'scripts/nemotron/bolt-experiment-2.py'
+This helper accepts idle Earth, Reveal, or an already prepared future-sky scene. Verify intermediate motion and a paused +190,000-year endpoint. The helper does not verify the cardinal labels: check LandscapeMgr.cardinalPointsDisplayed separately. If needed, correct only that flag at the paused endpoint via the native adapter and verify unchanged epoch and FOV. Do not claim the labels were off throughout without evidence. Explain why different apparent stellar motions reshape the handle and bowl.
+
+PASTE — 3. Next Stop: Mars
+
+Use local Nemotron Bolt and the trajectory solver to find the earliest sampled departure after today with a validated Mars intercept. Before playback, show me the departure and wait time, intercept, and flight duration. Explain why we aim where Mars will be and why an intercept isn’t a landing. Then play the full mission in the existing native Stellarium window, keep the galactic grid off, and leave the arrival on screen. No Preview, second window, or restart. If same-window playback is unavailable, report the blocker instead of switching views.
+
+This turn is planning only. Use Terminal with a 180-second timeout:
+python3 -u 'scripts/nemotron/bolt-experiment-3-plan.py'
+Use the output for a table: departure UTC and wait, intercept UTC, flight duration. Explain why the trajectory aims ahead and why an intercept is neither orbital capture nor landing. Print the exact fresh saved response path. Stop before playback.
+
+PASTE AS A SEPARATE MESSAGE AFTER THE TABLE:
+Play the same saved Mars route. Replace only the placeholder below with the exact fresh response path from your prior reply. Use Terminal with a 240-second timeout:
+python3 -u 'scripts/nemotron/bolt-experiment-3-play.py' 'PASTE THE FRESH SAVED RESPONSE PATH HERE'
+Only request in-place playback. If the backend was not launched with CELESTIAL_MARS_IN_PLACE=1 or the mission ID expired, stop and report the blocker; no alternate renderer. Verify the held arrival, grid off, and original window. Distinguish visual confirmation from telemetry alone. Repeat the flight table after playback.
+
+PASTE — 4. A Year of Sunrises
+
+Show me how the sunrise position changes over the next year, starting today. Keep the observer and camera fixed, play through the year, and tell me how far the sunrise bearing moves along the horizon.
+
+Use Terminal to hand off any held Mars run before invoking the helper: POST {} to /api/celestial/handoff, require released:true, then verify live Earth, original catalog restored and no recovery marker. Do not reset. Run this foreground command on idle live Earth with a 240-second timeout:
+python3 -u 'scripts/nemotron/bolt-experiment-4.py'
+Report site, start and anniversary dates, sampled north/south extrema with dates and bearings, and max-minus-min sweep. Explain Earth’s axial tilt and that the animation shows different mornings. The start uses the demo computer’s local date.
+
+PASTE — 5. Star Cluster Evolution
+
+Show me how the stars of the Hyades cluster move relative to one another over time. Play the 190,000-year catalog-motion projection and point out one pair that draws closer and one that moves farther apart.
+
+Use Terminal to run this foreground command with a 250-second timeout:
+python3 -u 'scripts/nemotron/bolt-experiment-5.py'
+This helper checks the same native window, hands off Sunrise if held, and verifies intermediate motion and a paused +190,000-year endpoint. Give a two-row table naming one pair that draws closer and one that spreads apart, with before/after angular separations. Those are angles as seen from Earth; this is not an N-body simulation.
+
+PASTE ONCE — BASIC COMMAND TRAINING (setup only)
+For a sky action use Terminal, make only the requested change, and verify with a fresh readback. For atmosphere, ground, lines, boundaries, labels, artwork or zodiac, run this exact command with only the last two arguments changed to the requested layer and on/off. Use status for a read-only test. This helper requires idle live Earth.
+'.local/node-v26.13.1-win-arm64/node.exe' 'scripts/nemotron/bolt-sky-layer.mjs' atmosphere off
+For multiple layers, apply them in the requested order. For reset, “Start fresh”, “Reset sky” and “Reset view” mean Stellarium only. Use POST http://127.0.0.1:3217/api/celestial/home with empty JSON {}; safely hand off an active Mars mission first and verify live Earth at 70°, no active scenario, atmosphere and ground on, overlays off. For object navigation use POST /api/celestial/focus with target and fov, then verify the actual object and framing. The orange galactic grid is separate: use the documented native controls and verify the master and individual flags and RGB [1,0.55,0.2]. Read native flags and object details using the running checkout’s stellariumAdapter; never print credentials. Don’t move the sky for fact-only questions. Verify a fresh tool result or say “Not executed.” Do not silently reset to bypass an active experiment.
+
+BEFORE BASIC COMMANDS AFTER AN EXPERIMENT
+Start fresh. Use Terminal to safely hand off the held experiment, then POST {} to http://127.0.0.1:3217/api/celestial/home. Verify no active scenario and native live Earth at 70° in the same window. Stop if handoff or reset fails; do not try a layer command on the held future view.
+
+BASIC COMMANDS — paste one at a time after setup
+1. Show the orange galactic grid without changing the zoom.
+2. Turn on constellation lines, boundaries, and labels.
+3. Hide the atmosphere without moving the camera.
+4. Turn on constellation artwork without moving the camera.
+5. Hide the ground without changing the zoom.
+6. Show me Mars from Earth and zoom in on the planet.
+7. Tell me about Mars without changing the view.
+8. Why is Mars red? Explain without changing the view.
+9. Center on Phobos and zoom in.
+10. Tell me about Phobos without changing the view.
+11. Hide the ground, then show me Saturn and zoom in on its rings.
+12. Show me the Andromeda Galaxy, M 31, with the atmosphere off.
+13. Tell me about Andromeda without changing the view.
+14. Show me the Horsehead Nebula (B 33) and zoom in.
+15. Tell me about the Horsehead Nebula without changing the view.
+16. Center on the Moon and zoom in so I can see its current phase.
+17. Tell me about the Moon without changing the view.
+18. Start fresh.
+
+OPTIONAL SHORTHAND CHECK
+Turn the atmosphere back on.
+Require a visible Terminal tool call and fresh native readback. If shorthand stalls, paste the exact foreground command above, changing off to on.
+
+6. GRAVITATIONAL LENSING — NOT A NATIVE RUN
+Skip during the native sequence. Standalone Stellarium can show unwarped M31 only. The illustrative warp and matched unwarped comparison require a separately authorized WebGL Preview session. Do not open Preview as a fallback.

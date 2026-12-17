@@ -1,0 +1,26 @@
+{
+  "version": "1.19.0",
+  "retrievedUtc": "2026-10-30T19:54:08.913Z",
+  "package": {
+    "name": "@nvidia/foundations-react-core",
+    "license": "Apache-2.0",
+    "url": "https://registry.npmjs.org/@nvidia/foundations-react-core/-/foundations-react-core-1.19.0.tgz",
+    "integrity": "sha512-eU0QZV9vyuaV4KjrCob4zZu3sJLf5uKdcS/99JKSQ3Mqo+1AIJ2uKPa2tuEurCSpwT473tOqPJWvwhEz8DW3eg=="
+  },
+  "sources": [
+    {
+      "url": "https://webassets.nvidia.com/kaizen-ui-foundations/1.19.0/base-external.css",
+      "sha256": "48a5ee60f77b7d819a5e317e24c0a94f1049e6944323aa4b44d3d69f0e58b3ff"
+    },
+    {
+      "url": "https://webassets.nvidia.com/kaizen-ui-foundations/1.19.0/components.css",
+      "sha256": "6db7d07e63cf18aea2e100eed6c99e2278650d65f39d83eec080e83477d10720"
+    }
+  ],
+  "transformation": "CSSOM extraction of root/theme/density custom properties (icons excluded) and thirteen typography variants. No fonts, resets, component JS or external references. System font family override.",
+  "bundled": {
+    "file": "foundations.css",
+    "bytes": 44431,
+    "sha256": "9170adad4c751701184f61c7e5aa85c898add1cabaa964e0b6d436c9e000b41c"
+  }
+}

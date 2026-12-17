@@ -1,0 +1,21 @@
+{
+  "nativeVersion": "26.3",
+  "source": "Embedded catalogs from the pinned unmodified Stellarium 26.3 Windows artifact; automatic updates disabled.",
+  "catalogs": {
+    "exoplanets": {
+      "file": "Exoplanets/exoplanets.json",
+      "bytes": 2926899,
+      "sha256": "ed4572d599a42c74f04cc6c1eaf1ce9237bf65a921d30a9d6cda6e0bbd37b644"
+    },
+    "satellite": {
+      "file": "Satellites/satellites.json",
+      "bytes": 2463965,
+      "sha256": "e5b8847f32186a3857298db5d750f37617ee4f2032799acd07dbdd843d8b2468"
+    },
+    "supernova": {
+      "file": "Supernovae/supernovae.json",
+      "bytes": 7520,
+      "sha256": "f8cc424ec8e8bc50f2b9ab73f4aa1d76ba9de3bedf37f6c41c6e2f53b5faad7a"
+    }
+  }
+}

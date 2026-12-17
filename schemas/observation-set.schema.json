@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cosmic Explorer observation set version 1",
+  "type": "object",
+  "required": ["schemaVersion", "timeUnit", "fluxUnit", "points"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "timeUnit": {"const": "day"},
+    "fluxUnit": {"const": "normalized"},
+    "points": {
+      "type": "array", "minItems": 3, "maxItems": 10000,
+      "items": {"type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{"type": "number"}, {"type": "number", "exclusiveMinimum": 0}], "items": false}
+    }
+  },
+  "$comment": "Runtime checks additionally require finite values, strictly increasing times, median flux 0.8–1.2 and a span at most 120 days. Schema URLs are identifiers; runtime does not fetch them."
+}

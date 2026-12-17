@@ -1,0 +1,31 @@
+# Machine-local runtimes, credentials, and model artifacts
+.local/
+/release-assets/
+.env*
+*.bundle
+*.log
+*.gguf
+/ollama-*.part
+*.safetensors
+*.exe
+*.dll
+*.bin
+*.fits
+
+# Checked-in Mars transfer ephemerides, verified by the ephemeris loader
+!/datasets/mars/earth.bin
+!/datasets/mars/mars.bin
+
+# Dependency, test, and desktop metadata
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+coverage/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary browser profiles from handoff checks; keep evidence reports
+/evaluations/**/edge-*/
+/.gravity-test-*/

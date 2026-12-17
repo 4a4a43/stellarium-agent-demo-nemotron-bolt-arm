@@ -1,0 +1,2 @@
+FROM nvidia-bolt-e4b-gguf-exp:q4-k-m
+PARAMETER num_ctx 65536

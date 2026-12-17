@@ -1,0 +1,226 @@
+/* Application-first variant. Keep all rules scoped so the suite remains available. */
+.rtx-ui body.celestial-app{--sidecar-width:380px;--sidecar-handle-width:28px;height:100dvh;min-height:0;overflow:hidden;background:#000}
+.celestial-app>.nv-masthead,.celestial-app .intro,.celestial-app main>header,.celestial-app main>footer,.celestial-app .results>.panel-heading,.celestial-app .celestial-command-bar,.celestial-app .celestial-view-heading,.celestial-app #single-observation,.celestial-app #caveat{display:none!important}
+.rtx-ui .celestial-app .shell{height:100dvh;min-height:0;max-width:none;margin:0;padding:0}
+.rtx-ui .celestial-app main{height:100%;padding:0;max-width:none;overflow:hidden}
+.rtx-ui body.celestial-app[data-demo=celestial] #science-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:0;height:100%;margin:0}
+.rtx-ui body.celestial-app[data-demo=celestial].celestial-tools-open #science-workspace{grid-template-columns:var(--sidecar-width) minmax(0,1fr)}
+.rtx-ui .celestial-app .results{height:100%;min-width:0;min-height:0;margin:0;border:0;border-radius:0;overflow:hidden}
+.rtx-ui .celestial-app #celestial-workspace{display:flex;flex-direction:column;height:100%;min-height:0}
+.rtx-ui body.celestial-app[data-demo=celestial] .celestial-viewport,.rtx-ui body.celestial-app[data-demo=celestial] .celestial-viewport:has(#celestial-object-info.object-group:not([hidden])){flex:1;height:100%;min-height:0;width:100%}
+.rtx-ui body.celestial-app[data-demo=celestial] .celestial-viewport>img{width:100%;height:100%;max-height:none;object-fit:contain}
+/* Object details float over the sky; picking must not resize the native image. */
+.rtx-ui body.celestial-app[data-demo=celestial] .celestial-viewport:has(>#celestial-object-info:not([hidden])){display:block}
+.rtx-ui body.celestial-app[data-demo=celestial] .celestial-viewport:has(>#celestial-object-info:not([hidden]))>#celestial-frame{width:100%;height:100%;margin:0}
+.rtx-ui body.celestial-app[data-demo=celestial] .celestial-viewport>#celestial-object-info{position:absolute;top:12px;left:12px;margin:0;background:rgba(18,21,23,.60);backdrop-filter:none;-webkit-backdrop-filter:none}
+.rtx-ui .celestial-app #celestial-object-info :is(.object-info-heading,#celestial-object-context,.object-facts){background:rgba(25,28,30,.22)}
+
+/* Fixed flex sibling of the scrollable journal, not part of its scrollport. */
+.rtx-ui .celestial-app-footer{flex:none;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 12px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--border-color-base);background:var(--pane)}
+.rtx-ui .celestial-app-footer :is(#device-summary,#celestial-home,#celestial-expand){min-width:0;min-height:40px;margin:0;padding:5px 8px;color:#ece8df;background:#30302e;border:1px solid #66635e;border-radius:7px;font:500 12px/1.4 var(--font-sans)}
+.rtx-ui .celestial-app-footer #device-summary{display:flex;grid-column:1/-1;align-items:center;gap:8px;max-width:none;width:100%;justify-content:flex-start}
+.rtx-ui .celestial-app-footer #device-summary-text{display:inline;position:static;width:auto;height:auto;clip-path:none}
+.rtx-ui .celestial-app>#celestial-tools-toggle{position:fixed;z-index:16;bottom:max(10px,env(safe-area-inset-bottom));left:0;display:grid;place-items:center;box-sizing:border-box;width:var(--sidecar-handle-width);height:30px;min-width:0;min-height:0;margin:0;padding:0;border:1px solid #454744;border-left:0;border-radius:0 6px 6px 0;background:#151715e6;color:#b8bbb5}
+.rtx-ui .celestial-app.celestial-tools-open>#celestial-tools-toggle{left:var(--sidecar-width)}
+.rtx-ui .celestial-app>#celestial-tools-toggle::before{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateX(-1px) rotate(-45deg)}
+.rtx-ui .celestial-app>#celestial-tools-toggle[aria-expanded=true]::before{transform:translateX(1px) rotate(135deg)}
+.rtx-ui .celestial-app>#celestial-tools-toggle:hover{background:#30362f;color:var(--warm,#ece8df)}
+.rtx-ui .celestial-app>#celestial-tools-toggle:focus-visible{outline:2px solid #d5b18b;outline-offset:-4px}
+@media(pointer:coarse){
+ .rtx-ui body.celestial-app{--sidecar-handle-width:36px}
+ .rtx-ui .celestial-app>#celestial-tools-toggle{height:40px}
+}
+.rtx-ui .celestial-app #mission-panel{height:100%;min-height:0;width:100%;padding:0;margin:0;border:0;border-right:1px solid var(--border-color-base);border-radius:0;overflow:hidden;flex-direction:column;background:var(--background-color-surface-raised)}
+.rtx-ui .celestial-app.celestial-tools-open #mission-panel{display:flex}
+.rtx-ui .celestial-app #mission-panel>.panel-heading{min-height:52px;padding:10px 16px;gap:12px;flex:none;border-bottom:1px solid var(--border-color-base)}
+.rtx-ui .celestial-app #investigation-title{font:600 14px/1.5 var(--font-sans);margin-right:auto}
+.rtx-ui .celestial-app #celestial-agent-status{font:500 10px/1.4 var(--font-sans);letter-spacing:.4px;color:var(--text-color-accent-green,var(--color-brand))}
+.rtx-ui .celestial-app #celestial-agent-status[data-state=failed]{color:var(--text-color-feedback-danger)}
+.celestial-app:has(#trace[aria-busy=true]) #celestial-agent-status:before{content:'';display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:currentColor;animation:mission-signal 1.2s ease-in-out infinite alternate}
+.rtx-ui .celestial-app #celestial-tools-close{min-width:28px;min-height:28px;padding:0;line-height:1;background:transparent;border:0}
+.rtx-ui .celestial-app #mission-panel>.celestial-app-sidecar-content{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable;margin:0;padding:0}
+.rtx-ui .celestial-app #mission-panel>.celestial-query-bar{position:relative;flex:none;max-height:45dvh;overflow-y:auto;margin:0;padding:16px;border:0;border-bottom:1px solid var(--border-color-base);background:var(--background-color-surface-raised)}
+.rtx-ui .celestial-app .celestial-app-scenario-picker{margin:0 0 14px}
+.rtx-ui .celestial-app .celestial-app-scenario-picker label{font:500 12px/1.5 var(--font-sans);letter-spacing:0;margin:0 0 6px}
+.rtx-ui .celestial-app .celestial-app-scenario-picker select{width:100%;min-height:36px;font:400 12px/1.5 var(--font-sans);padding:7px 10px}
+.rtx-ui .celestial-app .celestial-app-scenario-picker .input-help{margin:6px 0 0}
+.rtx-ui .celestial-app .celestial-query-row{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.rtx-ui .celestial-app #celestial-question-slot label{font:500 12px/1.5 var(--font-sans);letter-spacing:0;margin:0 0 8px}
+.rtx-ui body.celestial-app #celestial-question-slot #prompt{height:106px;min-height:80px;max-height:200px;width:100%;font:400 14px/1.5 var(--font-sans);padding:10px 12px;resize:vertical}
+.rtx-ui .celestial-app #celestial-query-actions{display:flex;align-items:center;gap:8px}
+.rtx-ui .celestial-app #celestial-query-actions .run{flex:1;min-height:38px;height:auto;width:auto;justify-content:space-between;padding:8px 14px;font:600 12px/1.5 var(--font-sans)}
+.rtx-ui .celestial-app #celestial-dictate{flex:0 0 38px;height:38px;min-height:38px}
+.rtx-ui .celestial-app .celestial-dictation-help{min-height:0;gap:8px;flex-wrap:wrap}
+.rtx-ui .celestial-app #celestial-dictation-status{margin:8px 0 0;font:400 11px/1.4 var(--font-sans)}
+.rtx-ui .celestial-app .celestial-query-bar>.input-help{display:none}
+.rtx-ui .celestial-app #celestial-query-error #error{font:400 12px/1.5 var(--font-sans);overflow-wrap:anywhere}
+.celestial-app-section{margin:0;border-bottom:1px solid var(--border-color-base)}
+.rtx-ui .celestial-app-section>summary{padding:14px 16px;font:500 12px/1.5 var(--font-sans);cursor:pointer;color:var(--text-color-primary)}
+.celestial-app-section>summary::marker{color:var(--text-color-secondary)}
+.rtx-ui .celestial-app-section>#celestial-controls,.rtx-ui .celestial-app-section>#celestial-question-help,.rtx-ui .celestial-app-section>#controller-note{margin:0;padding:0 16px 16px}
+.rtx-ui .celestial-app #celestial-controls label{font:500 12px/1.5 var(--font-sans);letter-spacing:0;margin:12px 0 6px}
+.rtx-ui .celestial-app #celestial-controls :is(input,select){font:400 12px/1.5 var(--font-sans);min-height:36px;padding:7px 10px}
+.rtx-ui .celestial-app #celestial-controls input[type=checkbox]{min-height:0;padding:0}
+.rtx-ui .celestial-app .input-help,.rtx-ui .celestial-app #celestial-controls p{font:400 11px/1.5 var(--font-sans)}
+.rtx-ui .celestial-app #celestial-results{padding:16px;border:0;border-bottom:1px solid var(--border-color-base);overflow-wrap:anywhere}
+.celestial-app:has(.mars-active) #celestial-results,.celestial-app:has(.mars-active) #celestial-export{display:none}
+.rtx-ui .celestial-app #celestial-results h3{font:600 16px/1.4 var(--font-sans);margin:0 0 12px;letter-spacing:0}
+.rtx-ui .celestial-app #celestial-results :is(p,li){font:400 13px/1.65 var(--font-sans);margin:10px 0}
+.rtx-ui .celestial-app #celestial-results :is(summary,button){font:500 12px/1.5 var(--font-sans)}
+.rtx-ui .celestial-app #celestial-results pre{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rtx-ui .celestial-app #celestial-export{margin:12px 16px;max-width:calc(100% - 32px)}
+.rtx-ui .celestial-app-welcome{padding:20px 16px;margin:0;font:400 12px/1.6 var(--font-sans);color:var(--text-color-secondary)}
+.rtx-ui .celestial-app #celestial-app-activity .workflow-title{padding:0 16px;margin:0;justify-content:flex-end}
+.rtx-ui .celestial-app #celestial-app-activity .workflow-title h3{display:none}
+.rtx-ui .celestial-app #trace{padding:0 16px 16px;margin:0}
+.rtx-ui .celestial-app #trace li{margin-top:12px;font-size:12px;overflow-wrap:anywhere}
+.rtx-ui .celestial-app #trace :is(strong,p){font-size:12px;line-height:1.5}
+.rtx-ui .celestial-app #celestial-cost-panel{padding:0 16px 16px;margin:0;border:0}
+.rtx-ui .celestial-app .celestial-cost-overview{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rtx-ui .celestial-app #celestial-cost-title{display:none}
+.rtx-ui .celestial-app #celestial-cost-panel :is(p,small,summary){font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.rtx-ui .celestial-app .survey-cost-assumptions{display:grid;grid-template-columns:1fr;gap:10px}
+.rtx-ui .celestial-app #celestial-mars-controls-panel,.rtx-ui .celestial-app #mars-launch-options,.rtx-ui .celestial-app #celestial-mars-details{padding:0 16px 16px;border:0;overflow-wrap:anywhere}
+.rtx-ui .celestial-app #mars-launch-options{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.rtx-ui .celestial-app #mars-launch-options label{white-space:normal}
+.rtx-ui .celestial-app #mars-launch-date{width:100%;min-width:0}
+.rtx-ui .celestial-app .celestial-mars-heading{display:flex;flex-direction:column;gap:10px}
+.rtx-ui .celestial-app .celestial-mars-heading>div{flex-wrap:wrap}
+.rtx-ui .celestial-app #celestial-mars-camera-controls{display:flex;flex:0 0 100%;width:100%;margin:0;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px}
+.rtx-ui .celestial-app #mars-surface-help{flex:0 0 auto;white-space:normal;font-size:11px;line-height:1.5}
+.rtx-ui .celestial-app #celestial-mars-camera-controls [role=group],.rtx-ui .celestial-app .celestial-mars-controls{display:flex;flex-wrap:wrap;gap:6px}
+.rtx-ui .celestial-app #celestial-mars-controls-panel button{min-height:32px;padding:6px 9px;font-size:11px}
+.rtx-ui .celestial-app #celestial-mars-phase{width:100%;margin-top:8px;font-size:11px}
+.rtx-ui .celestial-app #celestial-mars-checks>div{display:block}
+.rtx-ui .celestial-app #celestial-mars-checks dd{margin:4px 0}
+.rtx-ui .celestial-app #celestial-app-diagnostics>.celestial-runtime-details{padding:0 16px 12px}
+.rtx-ui .celestial-app #mission-panel>.celestial-app-agent-runtime{padding:12px 16px;border-top:1px solid var(--border-color-base);text-align:left;flex:none;margin:0;background:var(--background-color-surface-sunken)}
+.rtx-ui .celestial-app-agent-runtime>span{font:500 11px/1.5 var(--font-sans)}
+.rtx-ui .celestial-app-agent-runtime small{font:400 10px/1.5 var(--font-sans);color:var(--text-color-secondary)}
+.celestial-app-status{height:28px;flex:none;display:flex;align-items:center;gap:16px;padding:0 12px;background:var(--background-color-surface-sunken);border-top:1px solid var(--border-color-base);color:var(--text-color-secondary);min-width:0}
+.rtx-ui .celestial-app-status :is(span,p){font:400 10px/1.4 var(--font-sans);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.celestial-app-status #celestial-mouse-help{margin-left:auto}
+.rtx-ui .celestial-app-status button{padding:2px 8px;min-height:22px;font-size:10px;white-space:nowrap}
+.rtx-ui .celestial-app .device-popover{top:56px}
+@media(min-width:1700px){.rtx-ui body.celestial-app{--sidecar-width:400px}}
+@media(max-width:900px){
+ .rtx-ui body.celestial-app{--sidecar-width:min(380px,calc(100vw - var(--sidecar-handle-width)))}
+ .rtx-ui body.celestial-app[data-demo=celestial].celestial-tools-open #science-workspace{grid-template-columns:minmax(0,1fr)}
+ .rtx-ui .celestial-app.celestial-tools-open #mission-panel{position:fixed;z-index:15;top:0;bottom:0;left:0;height:auto;width:var(--sidecar-width);box-shadow:8px 0 24px #0006}
+
+ .rtx-ui .celestial-app #celestial-object-info{max-width:calc(100% - 24px)}
+}
+@media(max-width:650px){
+
+ .celestial-app-status #celestial-mouse-help{display:none}
+}
+/* A transparent dock is sized by the actual rendering stage, not the window.
+   Its empty area passes pointer events through to the sky. */
+.celestial-app .mars-flight-overlay{position:absolute;inset:12px;z-index:3;container:mars-dock / size;--mars-stacked-hud-height:min(190px,38cqh);pointer-events:none;display:flex;align-items:flex-end;gap:10px}
+.rtx-ui .celestial-app .mars-flight-overlay>:is(#mars-flight-dashboard,#celestial-mars-arrival){position:relative;inset:auto;min-width:0;min-height:0;max-width:100%;max-height:100%;pointer-events:auto}
+.rtx-ui .celestial-app .mars-flight-overlay #celestial-mars-arrival{padding:16px;overflow:visible}
+.rtx-ui .celestial-app .mars-arrival-content{align-self:stretch;overflow:auto;overscroll-behavior:contain;padding-right:32px;overflow-wrap:anywhere}
+@container mars-dock (max-width:790px){
+ .rtx-ui .celestial-app .mars-flight-overlay #mars-flight-dashboard{position:absolute;left:0;bottom:0;width:min(320px,100%);max-height:100%}
+ .rtx-ui .celestial-app .mars-flight-overlay:has(#celestial-mars-arrival:not([hidden])) #mars-flight-dashboard{height:var(--mars-stacked-hud-height)}
+ .rtx-ui .celestial-app .mars-flight-overlay #celestial-mars-arrival{position:absolute;left:0;bottom:calc(var(--mars-stacked-hud-height) + 8px);max-height:calc(100% - var(--mars-stacked-hud-height) - 8px);width:min(460px,100%);gap:8px;padding:12px}
+ .rtx-ui .celestial-app .mars-arrival-mark{width:28px;height:28px}
+}
+@container mars-dock (max-width:790px) or (max-height:550px){
+ .rtx-ui .celestial-app #mars-flight-dashboard{padding:9px 12px}
+ .rtx-ui .celestial-app .mars-flight-clock{padding:4px 0}
+ .rtx-ui .celestial-app #mars-flight-clock{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+ .rtx-ui .celestial-app #mars-flight-time{font-size:20px}
+ .rtx-ui .celestial-app :is(.mars-flight-counters,.mars-flight-readings){margin:5px 0;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.celestial-app:has(#trace[aria-busy=true]) #celestial-agent-status:before{animation:none}}
+/* Experiment 5 occupies the normal sky rectangle. Never re-purpose the native image. */
+.celestial-app.gravity-selected .celestial-viewport>:not(.orbit-stage),.celestial-app.gravity-selected .celestial-app-status{visibility:hidden}
+.celestial-app .orbit-stage:not([hidden]){position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:stretch;gap:8px;overflow:auto;box-sizing:border-box;padding:clamp(12px,2.6vw,40px);background:radial-gradient(ellipse at center,#152239,#080d17 72%);color:#edf4ff;text-align:left}
+.celestial-app .orbit-stage h2{margin:0;color:#f3f7ff;font:600 clamp(20px,3vw,38px)/1.2 system-ui}
+.celestial-app .orbit-stage strong{color:#a6d7fa;font:600 11px/1.4 system-ui;letter-spacing:.14em}
+.celestial-app .orbit-stage p{margin:0;color:#bacada;font:400 13px/1.5 system-ui}
+.celestial-app .orbit-stage svg{width:100%;flex:1;min-height:160px;font:600 13px system-ui}
+.celestial-app .orbit-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.celestial-app .orbit-controls input{width:auto;min-width:85px;flex:1;accent-color:#91caff}
+.celestial-app .orbit-controls output{color:white;font:500 14px system-ui;font-variant-numeric:tabular-nums}
+.celestial-app .gravity-panel{padding:16px;background:#151b21;color:#edf1f5;overflow-wrap:anywhere}
+.celestial-app .gravity-panel :is(h3,h4,p,figure,details){margin:0 0 .8em}
+.celestial-app .gravity-panel canvas{width:100%;height:auto;display:block}
+.celestial-app .gravity-panel pre{white-space:pre-wrap;font-size:.8rem}
+.celestial-app .gravity-inputs,.celestial-app .gravity-exports,.celestial-app .gravity-legend{display:flex;flex-wrap:wrap;gap:.55rem;list-style:none;padding:0;margin:.65em 0}
+.celestial-app .gravity-inputs label{flex:1;min-width:8em}
+.celestial-app .gravity-inputs :is(input,select){display:block;width:100%}
+.celestial-app .gravity-legend{font-size:.8rem}
+
+.celestial-app.lens-selected .celestial-viewport>:not(.lens-stage),.celestial-app.lens-selected .celestial-app-status{visibility:hidden}
+.lens-stage:not([hidden]){position:absolute;inset:0;z-index:8;overflow:hidden;box-sizing:border-box;display:block;padding:0;background:#050810;color:#e2eaf7;text-align:left;font:14px/1.35 system-ui}
+.lens-stage h2,.lens-stage p{margin:0}.lens-stage h2{font-size:clamp(14px,1.2vw,19px);color:white}.lens-stage strong{font-size:11px;letter-spacing:.16em;color:#9ccee9}.lens-stage p,.lens-stage label{color:#b3c8da}.lens-stage output{font-variant-numeric:tabular-nums;color:#ffe3b3}.lens-picture{display:flex;justify-content:center;min-height:180px;flex:1;background:#050810;overflow:hidden}.lens-picture canvas,.lens-picture img{max-width:100%;width:100%;height:100%;object-fit:contain;min-height:0}.lens-controls,.lens-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.lens-controls label{display:grid;font-size:12px}.lens-controls input{width:130px}.lens-stage pre{white-space:pre-wrap;overflow-wrap:anywhere}.lens-stage summary{cursor:pointer}.lens-stage button,.lens-stage select{min-height:30px}.lens-stage button{align-self:flex-start}.lens-stage [hidden]{display:none!important}
+.lens-stage header,.lens-stage>[role=status],.lens-dock,.lens-stage>button{position:relative;z-index:2;width:fit-content;max-width:calc(100% - 18px);margin:8px;background:#091422df;border-radius:7px;padding:4px 9px}.lens-stage header{pointer-events:none}.lens-stage>[role=status]{margin-top:0;font-size:12px}.lens-stage .lens-picture{position:absolute;inset:0;display:block;min-height:0}.lens-picture canvas{display:block;width:100%;height:100%;object-fit:cover}.lens-picture .lens-raw{display:none!important}.lens-dock{position:absolute;bottom:0;left:0;box-sizing:border-box;max-height:48%;overflow:auto}.lens-dock .lens-controls,.lens-dock .lens-actions{display:inline-flex;margin:2px 4px;vertical-align:bottom}.lens-dock output{display:block;font-size:12px}.lens-dock details{font-size:12px}.lens-stage .lens-handle{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;min-height:0;border:1px solid #ffdd9a;border-radius:50%;background:#10182755;color:white;cursor:grab;touch-action:none;padding:0}.lens-live{touch-action:none;cursor:grab}.lens-stage>[role=status]{pointer-events:none}.lens-controls input{max-width:110px}@media(max-width:600px){.lens-stage .lens-dock{margin:4px;padding:4px 6px;max-width:calc(100% - 8px)}.lens-stage button,.lens-stage select{font-size:12px}.lens-actions{gap:4px}}
+
+/* Cluster-only HUD; do not rely on anchor positioning at phone widths. */
+.rtx-ui .celestial-viewport:has(.hyades-hud){position:relative;overflow:hidden}
+.rtx-ui .celestial-viewport>.hyades-hud{top:auto;bottom:90px}
+.rtx-ui .celestial-viewport:has(.hyades-hud)>#celestial-view-notice{position:absolute;top:auto;bottom:6px}
+
+.celestial-app #investigation-journal{padding:12px 14px;background:#182022;color:#edf3ef;border-left:3px solid #76b900;overflow-wrap:anywhere}
+#investigation-journal p:empty{display:none}#investigation-journal [role=status]{color:white;font-weight:650}#investigation-journal [data-working=true]::before{content:'';display:inline-block;border:2px solid #79936a;border-top-color:#d2ffac;border-radius:50%;width:.65em;height:.65em;margin-right:.5em;animation:journal-turn 1s linear infinite}@keyframes journal-turn{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#investigation-journal [data-working=true]::before{animation:none}}#investigation-journal summary{cursor:pointer;padding:.45em 0;color:#c7e7bc;font-size:.85rem}#investigation-journal summary:focus-visible{outline:2px solid currentColor}#investigation-journal h3{font-size:1rem;margin:0;color:inherit}#investigation-journal p{margin:.3rem 0;font-size:.85rem;color:#ccdbcc}#investigation-journal ol{margin:0;padding-left:1.45rem;max-height:min(27dvh,15rem);overflow:auto;font-size:.875rem;line-height:1.4}#investigation-journal li{padding:.32rem .15rem}#investigation-journal li::marker{color:#b4d68c}
+
+.rtx-ui .celestial-app #mission-panel #investigation-journal li::before{content:none}
+#investigation-journal .journal-readable{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Reserve the remaining line boxes so the controls below don't shift while typing. */
+#investigation-journal [data-rest]::after{content:attr(data-rest);visibility:hidden}
+@media(max-width:600px){.rtx-ui .celestial-app #mission-panel>.celestial-query-bar{max-height:52dvh}}
+
+/* Chat treatment stays inside the existing agent grid cell. */
+.rtx-ui .celestial-app #mission-panel {
+  --pane: #232322;
+  --field: #30302e;
+  --ink: #ece8df;
+  --quiet: #b9b5ac;
+  --warm: #d5b18b;
+  --border-color-base: #42413e;
+  --background-color-surface-raised: var(--pane);
+  --background-color-surface-sunken: var(--pane);
+  --text-color-primary: var(--ink);
+  --text-color-secondary: var(--quiet);
+  color: var(--ink);
+  background: var(--pane);
+  color-scheme: dark;
+
+  & > .panel-heading { min-height: 46px; }
+  & #investigation-title { color: var(--ink); font-size: 16px; }
+  & #celestial-agent-status:not([data-state=failed]) { color: var(--quiet); letter-spacing: 0; }
+  & #celestial-agent-status[data-state=running] { color: var(--warm); }
+  & > .celestial-query-bar { padding: 12px 16px; }
+  & .celestial-app-scenario-picker { margin-bottom: 10px; }
+  & :is(label, summary, h3) { text-transform: none; letter-spacing: normal; }
+  & :is(label, .input-help, #celestial-dictation-status) { color: var(--quiet); }
+  & :is(select, textarea, input:not([type=checkbox]), #celestial-dictate) {
+    min-width: 0; max-width: 100%; border: 1px solid #66635e;
+    border-radius: 7px; color: var(--ink); background-color: var(--field);
+  }
+  & #celestial-question-slot #prompt { height: 76px; min-height: 66px; }
+  & #celestial-query-actions #run {
+    flex: 0 1 auto; margin-left: auto; gap: 12px; min-height: 36px;
+    padding: 7px 14px; border-radius: 7px; border-color: transparent;
+    background: var(--warm); color: #25221e;
+  }
+  & #run:hover:not(:disabled) { filter: brightness(1.08); }
+  & #investigation-journal {
+    padding: 16px; border: 0; color: var(--ink); background: transparent;
+    & h3 { font-size: 15px; font-weight: 600; }
+    & p { margin: 8px 0; color: var(--ink); font: 400 14px/1.55 var(--font-sans); }
+    & [role=status] { font-weight: 500; }
+    & [data-working=true]::before { border-color: #676158; border-top-color: var(--warm); }
+    & :is(summary, li), & li::marker { color: var(--quiet); }
+    & :is(summary, li) { font: 400 12px/1.5 var(--font-sans); }
+  }
+  & .celestial-app-section { border-bottom: 0; }
+  & .celestial-app-section > summary { padding: 9px 16px; color: var(--quiet); }
+  & .celestial-app-agent-runtime { color: var(--quiet); }
+  & .celestial-app-agent-runtime .green-dot { background: currentColor; }
+  & :is(button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--warm); outline-offset: 2px;
+  }
+}

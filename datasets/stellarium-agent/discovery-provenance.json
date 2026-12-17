@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "url": "https://minorplanetcenter.net/mpec/K26/K26U85.html",
+      "acquiredOn": "2026-10-28",
+      "bytes": 28004,
+      "sha256": "f5aa434f3bb76b6abf52175738957921636c428e86c96ae846c49c6a4dbf5d26",
+      "retainedAs": "Numerical orbital and ephemeris fields transcribed into discovery-targets.json; full circular not bundled"
+    },
+    {
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2026%20ED138&full-prec=true&phys-par=true",
+      "acquiredOn": "2026-10-28",
+      "bytes": 2337,
+      "sha256": "edd5bec38b1bdd9ce59e7cbc7537c23b9a9749a30008cb48c3bbf9441efb20db",
+      "retainedAs": "ed138-jpl-reference.json"
+    },
+    {
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select%20hostname,pl_name,ra,dec,rastr,decstr,sy_dist,sy_vmag,sy_pmra,sy_pmdec,gaia_dr3_id%20from%20pscomppars%20where%20pl_name=%27TOI-561%20b%27&format=json",
+      "acquiredOn": "2026-10-28",
+      "bytes": 285,
+      "sha256": "b2600cac313248c2ed79b61f8158cd500fa1509dd22d48d5d18fd2bfb98b674c",
+      "retainedAs": "toi561-nasa-reference.json"
+    }
+  ],
+  "upstreamFormat": "Stellarium v26.3 ssystem_minor.ini and Exoplanets.cpp",
+  "notes": "Original circular and research source files remain development references. Only small numeric records and attribution are bundled. No runtime retrieval."
+}

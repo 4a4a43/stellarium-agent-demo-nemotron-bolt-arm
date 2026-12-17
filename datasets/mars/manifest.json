@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "source": "NASA/JPL Horizons",
+  "manual": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+  "acquiredUtc": "2026-11-02T23:11:25.649Z",
+  "frame": "Sun-centered geometric ecliptic J2000, ICRF reference system",
+  "timeScale": "TDB",
+  "units": {
+    "position": "km",
+    "velocity": "km/s",
+    "deltaT": "TDB minus UT seconds, Horizons prediction"
+  },
+  "startJd": 2461041.5,
+  "endJd": 2464693.5,
+  "stepDays": 1,
+  "record": "7 Float64 little-endian values: deltaT, x, y, z, vx, vy, vz",
+  "credit": "Planetary vectors: NASA/JPL Solar System Dynamics, Horizons. Numerical data retained; no source page, image or external runtime service is bundled.",
+  "timeNotice": "Future UTC conversion uses the dated Horizons TDB-UT prediction; future leap-second decisions are not known.",
+  "bodies": {
+    "earth": {
+      "id": 399,
+      "file": "earth.bin",
+      "records": 3653,
+      "bytes": 204568,
+      "sha256": "eaeeeaf250b7dfe0f73918265ca22d9d591f64f7ff99697ea5bde549be2a8487",
+      "header": "Target body name: Earth (399)                     {source: DE441}\nCenter body name: Sun (10)                        {source: DE441}\nStart time      : A.D. 2026-Jan-01 00:00:00.0000 TDB\nStop  time      : A.D. 2036-Jan-01 00:00:00.0000 TDB\nOutput units    : KM-S\nReference frame : Ecliptic of J2000.0",
+      "daily": {
+        "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&VEC_DELTA_T=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%27399%27&START_TIME=%272026-01-01%27&STOP_TIME=%272036-01-01%27&STEP_SIZE=%271+d%27",
+        "acquiredUtc": "2026-11-02T23:11:10.375Z",
+        "sha256": "dd47e59eada6480abc216ad814c5ad7803c9b36dea20ba68d29ee6a592484027",
+        "bytes": 777601
+      },
+      "reference": {
+        "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&VEC_DELTA_T=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%27399%27&TLIST=%272461041.625+2461099+2461157.375+2461214.625+2461273+2461331.375+2461388.625+2461447+2461505.375+2461562.625+2461621+2461679.375+2461736.625+2461795+2461853.375+2461910.625+2461968+2462026.375+2462083.625+2462142+2462200.375+2462257.625+2462316+2462374.375+2462431.625+2462490+2462548.375+2462605.625+2462664+2462722.375+2462779.625+2462838+2462895.375+2462952.625+2463011+2463069.375+2463126.625+2463185+2463243.375+2463300.625+2463359+2463417.375+2463474.625+2463533+2463591.375+2463648.625+2463707+2463765.375+2463821.625+2463880+2463938.375+2463995.625+2464054+2464112.375+2464169.625+2464228+2464286.375+2464343.625+2464402+2464460.375+2464517.625+2464576+2464634.375+2464691.625%27&TLIST_TYPE=%27JD%27",
+        "acquiredUtc": "2026-11-02T23:11:25.986Z",
+        "sha256": "b16c51e16b1198ff018b9235be21bd0a79869e942288a17a521d34ac03cfb24e",
+        "bytes": 20328
+      }
+    },
+    "mars": {
+      "id": 499,
+      "file": "mars.bin",
+      "records": 3653,
+      "bytes": 204568,
+      "sha256": "a0bc4c8c703d7c2ccb221dcf4d7731720f4a0568b69d50e89698dcc6e1053327",
+      "header": "Target body name: Mars (499)                      {source: mar099}\nCenter body name: Sun (10)                        {source: DE441}\nStart time      : A.D. 2026-Jan-01 00:00:00.0000 TDB\nStop  time      : A.D. 2036-Jan-01 00:00:00.0000 TDB\nOutput units    : KM-S\nReference frame : Ecliptic of J2000.0",
+      "daily": {
+        "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&VEC_DELTA_T=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%27499%27&START_TIME=%272026-01-01%27&STOP_TIME=%272036-01-01%27&STEP_SIZE=%271+d%27",
+        "acquiredUtc": "2026-11-02T23:11:26.394Z",
+        "sha256": "7b996102963589dc297cb68219906ac651ef7b1916bacfa5698841efcc319c86",
+        "bytes": 777143
+      },
+      "reference": {
+        "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&TIME_TYPE=%27TDB%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&VEC_DELTA_T=%27YES%27&CAL_TYPE=%27GREGORIAN%27&COMMAND=%27499%27&TLIST=%272461041.625+2461099+2461157.375+2461214.625+2461273+2461331.375+2461388.625+2461447+2461505.375+2461562.625+2461621+2461679.375+2461736.625+2461795+2461853.375+2461910.625+2461968+2462026.375+2462083.625+2462142+2462200.375+2462257.625+2462316+2462374.375+2462431.625+2462490+2462548.375+2462605.625+2462664+2462722.375+2462779.625+2462838+2462895.375+2462952.625+2463011+2463069.375+2463126.625+2463185+2463243.375+2463300.625+2463359+2463417.375+2463474.625+2463533+2463591.375+2463648.625+2463707+2463765.375+2463821.625+2463880+2463938.375+2463995.625+2464054+2464112.375+2464169.625+2464228+2464286.375+2464343.625+2464402+2464460.375+2464517.625+2464576+2464634.375+2464691.625%27&TLIST_TYPE=%27JD%27",
+        "acquiredUtc": "2026-11-02T23:11:26.650Z",
+        "sha256": "94425611ee1d5359f58afb924e1a0842d575401c28a9a185537125c3512eb63a",
+        "bytes": 19870
+      }
+    }
+  },
+  "solarMuKm3S2": 132712440041.93938,
+  "solarMuSource": {
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&OBJ_DATA=%27YES%27&MAKE_EPHEM=%27NO%27",
+    "acquiredUtc": "2026-11-02T23:11:26.846Z",
+    "sha256": "5637761bd60c84e282d042f385e3540a3f13603e7c9a164b89867a5cd5a926a3",
+    "quotedField": "GM, km^3/s^2          = 132712440041.93938"
+  },
+  "validation": {
+    "file": "reference.json",
+    "bytes": 17464,
+    "sha256": "4e2b3542b10ae870a232df9d92767c8ff6202f0748322d3990fda9951dc3208b"
+  }
+}

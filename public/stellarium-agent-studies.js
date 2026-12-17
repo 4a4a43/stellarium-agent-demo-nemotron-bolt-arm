@@ -1,0 +1,35 @@
+import {scenarios} from './stellarium-agent-scenarios.js';
+import {MARS_PROMPT} from './mars-scenario.js';
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+const svgEl=(name,attrs)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,String(v));return n;};
+export const examples={
+  'mars-transfer':{title:'Next Stop: Mars',description:'Your local agent checks departures day by day for the first validated intercept and animates a Sun-centered encounter. Uses the computer clock; preserves the native sky. No launch ascent, landing or capture.',prompt:MARS_PROMPT},
+  ...scenarios,
+  night:{title:'Plan My Night Sky',utc:'2026-10-22T04:00',description:'Compare six deep-sky targets over eight hours using altitude, darkness and Moon separation. Sampled windows; telescope and weather are not assessed.',prompt:'Build an eight-hour observing plan from the selected UTC time. Compare six deep-sky targets using darkness, my altitude threshold and Moon separation. Recommend up to three with sampled observing windows and explain the limits.'},
+  mars:{title:'Solve the Mars Mystery',utc:'2024-10-01T04:00',description:'Measure a historical retrograde track at four-day intervals. Plot the evidence and identify sampled westward intervals.',prompt:'Investigate Mars retrograde motion over 180 days from the selected UTC time at four-day intervals. Plot its J2000 sky trajectory, identify where its apparent motion turns westward, and explain why Mars does not reverse its orbit.'},
+  jupiter:{title:'Discover Jupiter’s Moons',utc:'2026-10-22T04:00',description:'Sample four Galilean moons every three hours for 21 days. Estimate supported repetition periods and compare with bundled reference values. Includes times when they are not observable.',prompt:'Track Jupiter and its four Galilean moons every three hours for 21 days from the selected UTC time. Graph their signed sky offsets, estimate supported repetition periods from the samples and compare with catalog periods. Explain insufficient evidence and visibility limits.'}
+};
+export function renderStudy(study){
+  const section=el('section',undefined,'celestial-study');section.append(el('small','MEASURED NATIVE SIMULATION'),el('h3',study.title),el('p',study.explanation),el('p',`${study.sampleCount} epochs · ${study.startUtc} → ${study.endUtc} · step ${(study.stepDays*24).toFixed(1)} hours`,'study-context'));
+  if(study.kind==='night-plan'){
+    section.append(el('h4',study.recommended.length?'Sampled observing shortlist':'No targets met the sampled constraints'));
+    for(const c of study.candidates){const details=el('details',undefined,'study-candidate');details.append(el('summary',`${study.recommended.some(r=>r.name===c.name)?'★ ':''}${c.name} · ${c.eligibleSamples} qualifying samples · peak ${c.peakAltitudeDeg.toFixed(1)}°`),el('p',`Minimum sampled Moon separation: ${c.minimumMoonSeparationDeg.toFixed(1)}°. Peak altitude is across the whole window, including daylight.`),el('p',c.sampledWindowsUtc.length?c.sampledWindowsUtc.join(' · '):'No qualifying sampled times.'));section.append(details);}return section;
+  }
+  const colors=['#c9eb9a','#77cfe0','#ecb377','#d6a7ef'];
+  const series=study.kind==='mars-retrograde'?[{name:'Mars',color:colors[0],points:study.points.map(p=>({x:p.unwrappedRaDeg,y:p.decDeg,utc:p.utc}))}]:study.moons.map((m,i)=>({name:m.name,color:colors[i],points:m.offsetArcsec.map((v,j)=>({x:study.timesDays[j],y:v,utc:study.samples[j].utc}))}));
+  const all=series.flatMap(s=>s.points),xs=all.map(p=>p.x),ys=all.map(p=>p.y),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys),dx=xmax-xmin||1,dy=ymax-ymin||1;
+  const plot=svgEl('svg',{viewBox:'0 0 680 300',role:'img','aria-label':study.kind==='mars-retrograde'?'Mars J2000 right ascension versus declination trajectory':'Galilean moon east-west offsets versus elapsed days'});
+  const X=x=>62+(x-xmin)/dx*590,Y=y=>250-(y-ymin)/dy*220;
+  for(let i=0;i<=4;i++){
+    const x=xmin+dx*i/4,y=ymin+dy*i/4;plot.append(svgEl('line',{x1:62,y1:Y(y),x2:652,y2:Y(y),stroke:'#2c454b'}));
+    const a=svgEl('text',{x:54,y:Y(y)+4,'text-anchor':'end',fill:'#99b3bd','font-size':11});a.textContent=y.toFixed(1);plot.append(a);const b=svgEl('text',{x:X(x),y:271,'text-anchor':'middle',fill:'#99b3bd','font-size':11});b.textContent=x.toFixed(1);plot.append(b);
+  }
+  for(const s of series)plot.append(svgEl('polyline',{points:s.points.map(p=>`${X(p.x)},${Y(p.y)}`).join(' '),fill:'none',stroke:s.color,'stroke-width':2}));
+  if(study.kind==='mars-retrograde')for(let i=1;i<series[0].points.length;i++){const [a,b]=[series[0].points[i-1],series[0].points[i]];if(b.x<a.x)plot.append(svgEl('line',{x1:X(a.x),y1:Y(a.y),x2:X(b.x),y2:Y(b.y),stroke:'#f3ac89','stroke-width':3}));}
+  section.append(plot,el('p',study.kind==='mars-retrograde'?'Horizontal: unwrapped right ascension (degrees) · Vertical: declination (degrees). Orange segments move westward in RA.':'Horizontal: elapsed days · Vertical: signed east–west offset from Jupiter (arcseconds).','study-context'));
+  const cursor=svgEl('circle',{r:5,fill:'#fff',stroke:'#08131d','stroke-width':2});plot.append(cursor);const label=el('p',undefined,'study-sample'),slider=el('input');slider.type='range';slider.min='0';slider.max=String(series[0].points.length-1);slider.value='0';slider.setAttribute('aria-label','Inspect sampled epoch');
+  const update=()=>{const i=Number(slider.value),p=series[0].points[i];cursor.setAttribute('cx',X(p.x));cursor.setAttribute('cy',Y(p.y));label.textContent=`Sample ${i+1} · ${p.utc} · ${study.kind==='mars-retrograde'?`RA ${p.x.toFixed(3)}°, Dec ${p.y.toFixed(3)}°`:series.map(s=>`${s.name} ${s.points[i].y.toFixed(1)}″`).join(' · ')}`;};slider.addEventListener('input',update);update();section.append(slider,label,el('p','The slider inspects recorded samples; the live planetarium retains the selected observing time.','study-context'));
+  if(study.kind==='mars-retrograde')section.append(el('p',`${study.retrogradeIntervals.length} sampled intervals have decreasing right ascension. ${study.retrogradeIntervals.length?'First: '+study.retrogradeIntervals[0].start+'; last: '+study.retrogradeIntervals.at(-1).end+'.':'No retrograde interval detected in this window.'}`));
+  else for(const [i,m] of study.moons.entries()){const row=el('div',undefined,'study-period');row.append(el('h4',m.name),el('p',m.estimate.periodDays?`Estimated ${m.estimate.periodDays.toFixed(3)} days · correlation ${m.estimate.correlation.toFixed(3)} · ${m.estimate.cycles.toFixed(1)} sampled cycles`:'Inconclusive · '+m.estimate.reason),el('p',m.referencePeriodDays?`Bundled catalog reference: ${m.referencePeriodDays.toFixed(3)} days${m.relativeDifference!==null?` · difference ${(m.relativeDifference*100).toFixed(1)}%`:''}.`:'No bundled reference period available.'));row.style.borderLeftColor=colors[i];section.append(row);}
+  return section;
+}

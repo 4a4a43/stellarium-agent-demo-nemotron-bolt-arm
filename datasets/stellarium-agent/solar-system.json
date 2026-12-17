@@ -1,0 +1,749 @@
+{
+  "source": {
+    "title": "Stellarium 26.3 bundled major Solar System catalog",
+    "file": "data/ssystem_major.ini",
+    "sha256": "c6d898a4c7c921a6422a60902066e2bd183929c60b70d766ea153dc31dcf9bce",
+    "url": "https://github.com/Stellarium/stellarium/blob/v26.3/data/ssystem_major.ini",
+    "license": "GPL-2.0-or-later; distributed with the pinned Stellarium artifact"
+  },
+  "bodies": [
+    {
+      "name": "Adrastea",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 8.2,
+      "periodDays": 0.3023760117035458,
+      "aliases": [
+        "JXV"
+      ]
+    },
+    {
+      "name": "Amalthea",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 83.5,
+      "periodDays": 0.5016370462116355,
+      "aliases": [
+        "JV"
+      ]
+    },
+    {
+      "name": "Ananke",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 10,
+      "periodDays": 635.251164197496,
+      "aliases": [
+        "JXII"
+      ]
+    },
+    {
+      "name": "Ariel",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 578.9,
+      "periodDays": 2.52,
+      "aliases": [
+        "UI"
+      ]
+    },
+    {
+      "name": "Atlas",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 15.1,
+      "periodDays": 0.6074527979703287,
+      "aliases": [
+        "SXV"
+      ]
+    },
+    {
+      "name": "Callisto",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 2410.3,
+      "periodDays": 16.689,
+      "aliases": [
+        "JIV"
+      ]
+    },
+    {
+      "name": "Calypso",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 9.6,
+      "periodDays": 1.89164906731872,
+      "aliases": [
+        "SXIV"
+      ]
+    },
+    {
+      "name": "Carme",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 15,
+      "periodDays": 686.257439040126,
+      "aliases": [
+        "JXI"
+      ]
+    },
+    {
+      "name": "Charon",
+      "parent": "Pluto",
+      "type": "moon",
+      "radiusKm": 606,
+      "periodDays": 6.3872,
+      "aliases": [
+        "PI"
+      ]
+    },
+    {
+      "name": "Cordelia",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 13,
+      "periodDays": -0.3359924013672617,
+      "aliases": [
+        "UVI"
+      ]
+    },
+    {
+      "name": "Cressida",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 31,
+      "periodDays": -0.4644183005227532,
+      "aliases": [
+        "UIX"
+      ]
+    },
+    {
+      "name": "Deimos",
+      "parent": "Mars",
+      "type": "moon",
+      "radiusKm": 6.2,
+      "periodDays": 1.263,
+      "aliases": [
+        "MII"
+      ]
+    },
+    {
+      "name": "Desdemona",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 27,
+      "periodDays": -0.4744640424063798,
+      "aliases": [
+        "UX"
+      ]
+    },
+    {
+      "name": "Despina",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 74,
+      "periodDays": 0.3354528211477725,
+      "aliases": [
+        "NV"
+      ]
+    },
+    {
+      "name": "Dione",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 561.4,
+      "periodDays": 2.736915,
+      "aliases": [
+        "SIV"
+      ]
+    },
+    {
+      "name": "Earth",
+      "parent": "Sun",
+      "type": "planet",
+      "radiusKm": null,
+      "periodDays": 365.256363004,
+      "aliases": []
+    },
+    {
+      "name": "Elara",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 40,
+      "periodDays": 257.465242197417,
+      "aliases": [
+        "JVII"
+      ]
+    },
+    {
+      "name": "Enceladus",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 252.1,
+      "periodDays": 1.370218,
+      "aliases": [
+        "SII"
+      ]
+    },
+    {
+      "name": "Europa",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 1560.8,
+      "periodDays": 3.551,
+      "aliases": [
+        "JII"
+      ]
+    },
+    {
+      "name": "Epimetheus",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 58.2,
+      "periodDays": 0.7004004704802892,
+      "aliases": [
+        "SXI"
+      ]
+    },
+    {
+      "name": "Galatea",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 79,
+      "periodDays": 0.4294734314535237,
+      "aliases": [
+        "NVI"
+      ]
+    },
+    {
+      "name": "Ganymede",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 2631.2,
+      "periodDays": 7.155,
+      "aliases": [
+        "JIII"
+      ]
+    },
+    {
+      "name": "Halimede",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 62,
+      "periodDays": 1875.169478522967,
+      "aliases": [
+        "NIX"
+      ]
+    },
+    {
+      "name": "Helene",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 18,
+      "periodDays": 2.737921632746249,
+      "aliases": [
+        "SXII"
+      ]
+    },
+    {
+      "name": "Himalia",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 85,
+      "periodDays": 249.66668634051504,
+      "aliases": [
+        "JVI"
+      ]
+    },
+    {
+      "name": "Hydra",
+      "parent": "Pluto",
+      "type": "moon",
+      "radiusKm": 114,
+      "periodDays": 38.2021,
+      "aliases": [
+        "PIII"
+      ]
+    },
+    {
+      "name": "Hyperion",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 135,
+      "periodDays": 21.276609,
+      "aliases": [
+        "SVII"
+      ]
+    },
+    {
+      "name": "Iapetus",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 734.3,
+      "periodDays": 79.33,
+      "aliases": [
+        "SVIII"
+      ]
+    },
+    {
+      "name": "Io",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 1821.49,
+      "periodDays": 1.769,
+      "aliases": [
+        "JI"
+      ]
+    },
+    {
+      "name": "Kerberos",
+      "parent": "Pluto",
+      "type": "moon",
+      "radiusKm": 19,
+      "periodDays": 32.1679,
+      "aliases": [
+        "PIV"
+      ]
+    },
+    {
+      "name": "Janus",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 89.2,
+      "periodDays": 0.7000394386551769,
+      "aliases": [
+        "SX"
+      ]
+    },
+    {
+      "name": "Jupiter",
+      "parent": "Sun",
+      "type": "planet",
+      "radiusKm": 71492,
+      "periodDays": 4331.87,
+      "aliases": []
+    },
+    {
+      "name": "Juliet",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 42,
+      "periodDays": -0.4938749171108545,
+      "aliases": [
+        "UXI"
+      ]
+    },
+    {
+      "name": "Laomedeia",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 42,
+      "periodDays": 3185.06875827959,
+      "aliases": [
+        "NXII"
+      ]
+    },
+    {
+      "name": "Larissa",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 96,
+      "periodDays": 0.5553035150611498,
+      "aliases": [
+        "NVII"
+      ]
+    },
+    {
+      "name": "Leda",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 5,
+      "periodDays": 240.938361260402,
+      "aliases": [
+        "JXIII"
+      ]
+    },
+    {
+      "name": "Lysithea",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 12,
+      "periodDays": 258.379816351343,
+      "aliases": [
+        "JX"
+      ]
+    },
+    {
+      "name": "Mars",
+      "parent": "Sun",
+      "type": "planet",
+      "radiusKm": 3396.19,
+      "periodDays": 686.971,
+      "aliases": []
+    },
+    {
+      "name": "Mercury",
+      "parent": "Sun",
+      "type": "planet",
+      "radiusKm": 2440.53,
+      "periodDays": 87.97,
+      "aliases": []
+    },
+    {
+      "name": "Metis",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 21.5,
+      "periodDays": 0.2992264694514691,
+      "aliases": [
+        "JXVI"
+      ]
+    },
+    {
+      "name": "Mimas",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 198.2,
+      "periodDays": 0.9424218,
+      "aliases": [
+        "SI"
+      ]
+    },
+    {
+      "name": "Miranda",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 235.8,
+      "periodDays": 1.413,
+      "aliases": [
+        "UV"
+      ]
+    },
+    {
+      "name": "Moon",
+      "parent": "Earth",
+      "type": "moon",
+      "radiusKm": 1737.4,
+      "periodDays": 27.321582,
+      "aliases": []
+    },
+    {
+      "name": "Naiad",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 29,
+      "periodDays": 0.295208015758718,
+      "aliases": [
+        "NIII"
+      ]
+    },
+    {
+      "name": "Neptune",
+      "parent": "Sun",
+      "type": "planet",
+      "radiusKm": 24764,
+      "periodDays": 60189,
+      "aliases": []
+    },
+    {
+      "name": "Nereid",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 170,
+      "periodDays": 360.4819063927587,
+      "aliases": [
+        "NII"
+      ]
+    },
+    {
+      "name": "Neso",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 60,
+      "periodDays": 9722.55212952078,
+      "aliases": [
+        "NXIII"
+      ]
+    },
+    {
+      "name": "Nix",
+      "parent": "Pluto",
+      "type": "moon",
+      "radiusKm": 92,
+      "periodDays": 24.8548,
+      "aliases": [
+        "PII"
+      ]
+    },
+    {
+      "name": "Oberon",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 761.4,
+      "periodDays": 13.463,
+      "aliases": [
+        "UIV"
+      ]
+    },
+    {
+      "name": "Ophelia",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 15,
+      "periodDays": -0.3774574820706313,
+      "aliases": [
+        "UVII"
+      ]
+    },
+    {
+      "name": "Pan",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 14,
+      "periodDays": 0.5809141018817835,
+      "aliases": [
+        "SXVIII"
+      ]
+    },
+    {
+      "name": "Pandora",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 40.6,
+      "periodDays": 0.6341597787301818,
+      "aliases": [
+        "SXVII"
+      ]
+    },
+    {
+      "name": "Pasiphae",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 18,
+      "periodDays": 779.532806335631,
+      "aliases": [
+        "JVIII"
+      ]
+    },
+    {
+      "name": "Phobos",
+      "parent": "Mars",
+      "type": "moon",
+      "radiusKm": 11.08,
+      "periodDays": 0.319,
+      "aliases": [
+        "MI"
+      ]
+    },
+    {
+      "name": "Phoebe",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 106.5,
+      "periodDays": 549.475194535135,
+      "aliases": [
+        "SIX"
+      ]
+    },
+    {
+      "name": "Pluto",
+      "parent": "Sun",
+      "type": "dwarf planet",
+      "radiusKm": 1188.3,
+      "periodDays": 90797,
+      "aliases": []
+    },
+    {
+      "name": "Prometheus",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 43.1,
+      "periodDays": 0.6187311441840498,
+      "aliases": [
+        "SXVI"
+      ]
+    },
+    {
+      "name": "Proteus",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 208,
+      "periodDays": 1.122852570617394,
+      "aliases": [
+        "NVIII"
+      ]
+    },
+    {
+      "name": "Psamathe",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 40,
+      "periodDays": 9487.57921657462,
+      "aliases": [
+        "NX"
+      ]
+    },
+    {
+      "name": "Puck",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 77,
+      "periodDays": -0.7629777576817924,
+      "aliases": [
+        "UXV"
+      ]
+    },
+    {
+      "name": "Rhea",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 763.5,
+      "periodDays": 4.518,
+      "aliases": [
+        "SV"
+      ]
+    },
+    {
+      "name": "Sao",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 44,
+      "periodDays": 2908.415786162766,
+      "aliases": [
+        "NXI"
+      ]
+    },
+    {
+      "name": "Saturn",
+      "parent": "Sun",
+      "type": "planet",
+      "radiusKm": 60268,
+      "periodDays": 10760,
+      "aliases": []
+    },
+    {
+      "name": "Sinope",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 14,
+      "periodDays": 722.514661081154,
+      "aliases": [
+        "JIX"
+      ]
+    },
+    {
+      "name": "Sun",
+      "parent": "none",
+      "type": "star",
+      "radiusKm": 696000,
+      "periodDays": null,
+      "aliases": []
+    },
+    {
+      "name": "Styx",
+      "parent": "Pluto",
+      "type": "moon",
+      "radiusKm": 16,
+      "periodDays": 20.1617,
+      "aliases": [
+        "PV"
+      ]
+    },
+    {
+      "name": "Tethys",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 531,
+      "periodDays": 1.888,
+      "aliases": [
+        "SIII"
+      ]
+    },
+    {
+      "name": "Telesto",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 12.4,
+      "periodDays": 1.891633704039684,
+      "aliases": [
+        "SXIII"
+      ]
+    },
+    {
+      "name": "Thalassa",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 40,
+      "periodDays": 0.3122939125149857,
+      "aliases": [
+        "NIV"
+      ]
+    },
+    {
+      "name": "Thebe",
+      "parent": "Jupiter",
+      "type": "moon",
+      "radiusKm": 49.3,
+      "periodDays": 0.677680577823304,
+      "aliases": [
+        "JXIV"
+      ]
+    },
+    {
+      "name": "Titan",
+      "parent": "Saturn",
+      "type": "moon",
+      "radiusKm": 2575,
+      "periodDays": 15.945421,
+      "aliases": [
+        "SVI"
+      ]
+    },
+    {
+      "name": "Titania",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 788.9,
+      "periodDays": 8.706,
+      "aliases": [
+        "UIII"
+      ]
+    },
+    {
+      "name": "Triton",
+      "parent": "Neptune",
+      "type": "moon",
+      "radiusKm": 1352.6,
+      "periodDays": 5.877047441783914,
+      "aliases": [
+        "NI"
+      ]
+    },
+    {
+      "name": "Umbriel",
+      "parent": "Uranus",
+      "type": "moon",
+      "radiusKm": 584.7,
+      "periodDays": 4.144,
+      "aliases": [
+        "UII"
+      ]
+    },
+    {
+      "name": "Uranus",
+      "parent": "Sun",
+      "type": "planet",
+      "radiusKm": 25559,
+      "periodDays": 30685,
+      "aliases": []
+    },
+    {
+      "name": "Venus",
+      "parent": "Sun",
+      "type": "planet",
+      "radiusKm": 6051.8,
+      "periodDays": 224.7,
+      "aliases": []
+    }
+  ]
+}

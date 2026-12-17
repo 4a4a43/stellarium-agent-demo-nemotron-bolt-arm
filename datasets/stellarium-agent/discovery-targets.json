@@ -1,0 +1,42 @@
+{
+  "reviewedOn": "2026-10-28",
+  "ed138": {
+    "name": "2026 ED138",
+    "classification": "Trans-Neptunian object; dwarf planet candidate, not confirmed",
+    "source": "https://minorplanetcenter.net/mpec/K26/K26U85.html",
+    "reference": "MPEC 2026-U85",
+    "epochJdTT": 2461200.5,
+    "referenceFrame": "Heliocentric ecliptic J2000 osculating elements",
+    "semiMajorAxisAu": 42.9486367,
+    "eccentricity": 0.1417431,
+    "inclinationDeg": 24.47104,
+    "ascendingNodeDeg": 322.50088,
+    "argumentOfPerihelionDeg": 167.95217,
+    "meanAnomalyDeg": 128.33566,
+    "meanMotionDegPerDay": 0.00350171,
+    "absoluteMagnitudeH": 2.93,
+    "slopeParameterG": 0.15,
+    "mpcUncertaintyCode": 4,
+    "ephemeris": [
+      {"jdTT": 2461340.5, "raDeg": 272.73875, "decDeg": -42.24861111111111, "observerDistanceAu": 47.7013},
+      {"jdTT": 2461341.5, "raDeg": 272.7570833333333, "decDeg": -42.24194444444444, "observerDistanceAu": 47.7153}
+    ],
+    "limitations": "A fixed osculating Kepler orbit is an educational approximation, not an updated precision ephemeris. Accuracy degrades away from the 2026 epoch. Radius, albedo and rendered surface are not measured here."
+  },
+  "toi561": {
+    "name": "TOI-561",
+    "planetAlias": "TOI-561 b",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/TOI-561",
+    "raDeg": 148.1851516,
+    "decDeg": 6.2161030,
+    "ra": "09h52m44.44s",
+    "dec": "+06d12m57.97s",
+    "coordinateReference": "NASA Exoplanet Archive PSCompPars published equatorial coordinates; native Gaia-backed stellar coordinates may differ with epoch, proper motion and aberration",
+    "distancePc": 85.799,
+    "visualMagnitude": 10.252,
+    "properMotionRaMasYr": -108.432,
+    "properMotionDecMasYr": -61.5108,
+    "gaiaId": "Gaia DR3 3850421005290172416",
+    "limitations": "Navigate to the unresolved host-star/system position. This is not an image or resolved position of the planet or its atmosphere."
+  }
+}

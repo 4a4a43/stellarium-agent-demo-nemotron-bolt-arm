@@ -1,0 +1,56 @@
+{
+  "id": "kepler69-q3",
+  "title": "Kepler-69 · real Kepler observations",
+  "host": "Kepler-69",
+  "aliases": [
+    "Kepler-69",
+    "KIC 8692861",
+    "KOI-172"
+  ],
+  "synthetic": false,
+  "mission": "Kepler",
+  "targetId": "KIC 8692861",
+  "quarter": 3,
+  "dataRelease": 25,
+  "observedUtcStart": "2009-09-18T17:05:16.190Z",
+  "observedUtcEnd": "2009-12-17T00:09:48.815Z",
+  "timeSystem": "BKJD = BJD_TDB − 2454833 days; not UTC",
+  "sourceUrl": "https://archive.stsci.edu/missions/kepler/lightcurves/0086/008692861/kplr008692861-2009350155506_llc.fits",
+  "sourceFilename": "kplr008692861-2009350155506_llc.fits",
+  "sourceSha256": "563b1a60ff2d2d5ed325c93af77b11954c8c483fa98ca3cda6a1852fe1f19189",
+  "dataSha256": "93cb7f12505a36505c344fee56df307d331310b5f595c3bd49a3eafde0721f88",
+  "sourceBytes": 466560,
+  "dataBytes": 259261,
+  "preparedOn": "2026-11-05",
+  "preparationVersion": 1,
+  "preparationTool": {
+    "astropy": "8.0.2",
+    "numpy": "2.5.4"
+  },
+  "rowsOriginal": 4370,
+  "rowsRetained": 3791,
+  "rowsRejectedNonfiniteOrNonpositive": 236,
+  "rowsRejectedQuality": 343,
+  "processing": [
+    "Use the mission pipeline PDCSAP_FLUX and its reported uncertainty; these are corrected photometric measurements, not raw detector counts.",
+    "Keep finite times and positive finite flux/errors; require SAP_QUALITY exactly zero. No phase-based row selection or clipping of downward dips.",
+    "At runtime divide PDC flux and errors by the retained PDC median; divide SAP flux by its own median for comparison.",
+    "No additional detrending, gap filling, interpolation or transit injection. Analyze all retained cadences; preserve actual barycentric times."
+  ],
+  "credits": "NASA Kepler mission; observations and pipeline products obtained from MAST at STScI. Kepler funding provided by NASA Science Mission Directorate.",
+  "dataUse": {
+    "url": "https://archive.stsci.edu/publishing/data-use",
+    "reviewedOn": "2026-11-05",
+    "scope": "Public Kepler mission pipeline data. MAST states most hosted data are public domain and requests mission/archive attribution. This product is not a community HLSP or DSS image. Distribution review remains a release gate."
+  },
+  "limitations": [
+    "One observing quarter; not a full reconstruction of the discovery publication.",
+    "Gaps, crowding, residual systematics and astrophysical false positives remain possible.",
+    "The bounded single-signal search does not establish all planets in this system."
+  ],
+  "integrityNotes": {
+    "fitsChecksum": "Primary HDU passes; LIGHTCURVE and APERTURE header CHECKSUM fields fail Astropy verification; DATASUM is absent. No header or science data were repaired.",
+    "corroboration": "Direct archive and official MAST Download API returned identical complete-file SHA-256 values.",
+    "secondSourceUrl": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:Kepler/url/missions/kepler/lightcurves/0086/008692861/kplr008692861-2009350155506_llc.fits"
+  }
+}

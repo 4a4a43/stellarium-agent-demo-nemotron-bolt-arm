@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cosmic Explorer validated transit result version 1",
+  "type": "object",
+  "required": ["schemaVersion", "scienceVersion", "units", "period", "epoch", "duration", "depth", "baseline", "score", "snr", "events", "outcome", "detected", "binaryFlag", "radiusEarth", "validation"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "scienceVersion": {"type": "string"},
+    "units": {"type": "object", "required": ["period", "duration", "depth"], "properties": {"period": {"const": "day"}, "duration": {"const": "day"}, "depth": {"const": "normalized flux"}}},
+    "period": {"type": "number", "minimum": 1.5, "maximum": 8.1},
+    "epoch": {"type": "number"},
+    "duration": {"type": "number", "minimum": 0.025, "maximum": 0.6},
+    "depth": {"type": "number"}, "baseline": {"type": "number"},
+    "score": {"type": "number", "minimum": 0}, "snr": {"type": "number", "minimum": 0},
+    "events": {"type": "integer", "minimum": 0},
+    "outcome": {"enum": ["transit candidate", "likely eclipsing binary", "no convincing transit", "inconclusive"]},
+    "detected": {"type": "boolean"}, "binaryFlag": {"type": "boolean"},
+    "radiusEarth": {"type": ["number", "null"]},
+    "validation": {"type": "object", "required": ["schemaVersion", "reportEligible", "outcome", "flags", "checks"], "properties": {"schemaVersion": {"const": 1}, "reportEligible": {"const": true}, "outcome": {"type": "string"}, "flags": {"type": "array", "items": {"type": "string"}}, "checks": {"type": "object"}}}
+  },
+  "allOf": [
+    {"if": {"properties": {"outcome": {"const": "transit candidate"}}}, "then": {"properties": {"detected": {"const": true}, "binaryFlag": {"const": false}, "radiusEarth": {"type": "number", "exclusiveMinimum": 0}}}, "else": {"properties": {"radiusEarth": {"type": "null"}}}},
+    {"if": {"properties": {"outcome": {"const": "likely eclipsing binary"}}}, "then": {"properties": {"detected": {"const": true}, "binaryFlag": {"const": true}}}},
+    {"if": {"properties": {"outcome": {"enum": ["no convincing transit", "inconclusive"]}}}, "then": {"properties": {"detected": {"const": false}, "binaryFlag": {"const": false}}}}
+  ],
+  "$comment": "period is a best photometric trial; only detected outcomes support reporting a signal period. Runtime guards also verify observation hashes and recompute numerical fit evidence."
+}

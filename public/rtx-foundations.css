@@ -1,0 +1,289 @@
+/* Native HTML adapter for Kaizen UI Foundations 1.19.0.
+ * Typography roles mirror the bundled KUI variants; application behavior stays in its existing modules. */
+.rtx-ui {
+ --nv-green:var(--color-brand);
+ --nv-bg:var(--background-color-surface-sunken);
+ --nv-surface:var(--background-color-surface-raised);
+ --nv-border:var(--border-color-base);
+ --nv-subtle:var(--text-color-secondary);
+ --rtx-body:var(--font-weight-regular) var(--text-14)/var(--leading-lh-150) var(--font-sans);
+ --rtx-caption:var(--font-weight-regular) var(--text-12)/var(--leading-lh-150) var(--font-sans);
+ --rtx-label:var(--font-weight-semibold) var(--text-14)/1.21429 var(--font-sans);
+ --rtx-title:var(--font-weight-bold) var(--text-24)/var(--leading-lh-125) var(--font-sans);
+ color-scheme:dark;
+ background:var(--background-color-surface-sunken);
+}
+.rtx-ui body{background:var(--background-color-surface-sunken);color:var(--text-color-primary);font:var(--rtx-body)}
+.rtx-ui .shell{display:block;max-width:1920px;min-height:calc(100dvh - 112px)}
+.rtx-ui main{width:100%;max-width:none;margin:0;padding-inline:clamp(16px,3vw,32px)}
+.rtx-ui main>header{display:none}
+.rtx-ui .nv-masthead{display:block;height:auto;padding:0;border:0;background:var(--background-color-surface-navigation);color:var(--text-color-primary);gap:0}
+.rtx-ui .nv-masthead-top{height:64px;display:flex;align-items:center;gap:var(--spacing-density-2xl);padding-inline:32px}
+.rtx-ui .nv-product{font:var(--font-weight-bold) var(--text-20)/var(--leading-lh-125) var(--font-sans);padding-left:var(--spacing-density-2xl);border-color:var(--border-color-base);color:inherit;text-decoration:none;letter-spacing:0}
+.rtx-ui .nv-masthead-note{margin:0;font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui .nv-runtime{margin-left:0;flex:none;text-align:right;line-height:var(--leading-lh-150)}
+.rtx-ui .nv-runtime>span{font:var(--rtx-label)}
+.rtx-ui .nv-runtime small{display:block;color:var(--text-color-secondary);font:var(--rtx-caption);max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtx-ui .nv-app-nav{display:flex;gap:0;margin:0;padding-inline:var(--spacing-density-2xl);height:48px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;background:var(--background-color-surface-navigation);border-bottom:1px solid var(--border-color-base)}
+.rtx-ui .nv-app-nav .nav-item{flex:none;min-height:48px;padding:var(--spacing-density-lg) var(--spacing-density-xl);font:var(--rtx-label);color:var(--text-color-secondary);border:0;border-bottom:2px solid transparent;white-space:nowrap;background:transparent;border-radius:0}
+.rtx-ui .nv-app-nav .nav-item.active{border-bottom-color:var(--border-color-brand);color:var(--text-color-primary);background:var(--background-color-interaction-hover)}
+.rtx-ui .nv-app-nav .nav-item:hover{background:var(--background-color-interaction-hover);color:var(--text-color-primary)}
+.rtx-ui .nv-app-nav .demo-icon,.rtx-ui .nv-app-nav small{display:none}
+.rtx-ui .nv-app-nav .nav-item:focus-visible{outline-offset:-4px}
+.rtx-ui .skip-link{position:fixed;top:8px;left:16px;z-index:100;transform:translateY(-180%);padding:var(--spacing-density-lg) var(--spacing-density-xl);background:var(--background-color-interaction-primary-base);color:var(--text-color-inverse);font:var(--rtx-label)}
+.rtx-ui .skip-link:focus{transform:none}
+.rtx-ui :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--border-color-brand);outline-offset:3px}
+.rtx-ui :is(button,input,select,textarea){font:var(--rtx-body)}
+.rtx-ui :is(input,select,textarea):not([type=checkbox]):not([type=range]){min-height:40px;border:1px solid var(--border-color-interaction-base);border-radius:var(--radius-sm);padding:var(--spacing-density-lg);background:var(--background-color-interaction-base);color:var(--text-color-primary)}
+.rtx-ui :is(input,select,textarea):not(:disabled):hover{border-color:var(--border-color-interaction-hover)}
+.rtx-ui :is(input,textarea):user-invalid{border-color:var(--border-color-feedback-danger)}
+.rtx-ui input[type=checkbox]{accent-color:var(--color-brand)}
+.rtx-ui button:not(.nav-item):not(.home-demo){min-height:40px;border-radius:var(--radius-sm);font:var(--rtx-label);transition:background-color .15s,border-color .15s}
+.rtx-ui button:disabled{cursor:not-allowed}
+.rtx-ui :is(.run,.analysis-prompt-button,#screen-survey,#mech-design){background:var(--background-color-interaction-primary-base);border:1px solid var(--border-color-interaction-primary-base);color:var(--text-color-inverse)}
+.rtx-ui :is(.run,.analysis-prompt-button,#screen-survey,#mech-design):hover:not(:disabled){background:var(--background-color-interaction-primary-hover);border-color:var(--border-color-interaction-primary-hover)}
+.rtx-ui .intro{padding-block:var(--spacing-density-2xl)}
+.rtx-ui .intro .eyebrow{display:none}
+.rtx-ui .intro h1{font:var(--font-weight-bold) var(--text-40)/var(--leading-lh-125) var(--font-sans);letter-spacing:0;margin:var(--spacing-density-md) 0 var(--spacing-density-lg)}
+.rtx-ui .intro p{font:var(--font-weight-regular) var(--text-16)/var(--leading-lh-150) var(--font-sans);color:var(--text-color-secondary)}
+.rtx-ui .eyebrow,.rtx-ui .intro .eyebrow{font:var(--font-weight-semibold) var(--text-12)/var(--leading-lh-125) var(--font-sans);letter-spacing:0;color:var(--text-color-secondary)}
+.rtx-ui .panel{background:var(--background-color-surface-raised);border-color:var(--border-color-base);border-radius:var(--radius-sm)}
+.rtx-ui .panel-heading{padding:var(--spacing-density-xl) var(--spacing-density-2xl);background:transparent;border-color:var(--border-color-base)}
+.rtx-ui .panel-heading h2{font:var(--font-weight-bold) var(--text-18)/1.22222 var(--font-sans)}
+.rtx-ui .tag{font:var(--rtx-caption);letter-spacing:0;border:0;color:var(--text-color-secondary);background:var(--background-color-background-subtle);padding:var(--spacing-density-xs) var(--spacing-density-md)}
+.rtx-ui :is(label,.investigation label,.survey-cost-assumptions label){font:var(--rtx-label);letter-spacing:0;color:var(--text-color-secondary)}
+.rtx-ui :is(.input-help,.caveat,.transit-note,.transit-assumptions,.mechanical-bench-note){font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui :is(.metrics small,.mechanical-readouts small,.celestial-cost-overview small){font:var(--font-weight-regular) var(--text-12)/var(--leading-lh-125) var(--font-sans);letter-spacing:0;color:var(--text-color-secondary)}
+.rtx-ui :is(.metrics strong,.mechanical-readouts strong,.celestial-cost-overview strong){font:var(--font-weight-bold) var(--text-24)/var(--leading-lh-150) var(--font-sans);color:var(--text-color-primary);font-variant-numeric:tabular-nums}
+.rtx-ui :is(.celestial-cost-panel,.mechanical-cost-panel,.survey-cost-panel){border:0;border-top:1px solid var(--border-color-base);background:transparent;border-radius:0;padding:var(--spacing-density-2xl) 0;margin-inline:var(--spacing-density-2xl)}
+.rtx-ui :is(.celestial-cost-panel,.survey-cost-panel) p,.rtx-ui :is(.celestial-cost-panel,.survey-cost-panel) summary{font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui :is(.celestial-cost-overview h3,.survey-cost-heading h3){font:var(--rtx-label);color:var(--text-color-primary)}
+.rtx-ui :is(.celestial-cost-panel,.survey-cost-panel) details{border-color:var(--border-color-base)}
+.rtx-ui :is(#error,#mech-error,#mech-agent-error,#survey-error){color:var(--text-color-feedback-danger)}
+.rtx-ui .home-workspace,.rtx-ui #home-workspace{max-width:1280px;margin-inline:auto}
+.rtx-ui .home-hero{margin-top:var(--spacing-density-2xl)}
+.rtx-ui .home-hero h1{font:var(--font-weight-bold) var(--text-50)/1.24 var(--font-sans);letter-spacing:0}
+.rtx-ui .home-demo-copy h3{font:var(--rtx-title);letter-spacing:0}
+.rtx-ui .home-demo-copy p{font:var(--rtx-body);color:var(--text-color-secondary)}
+.rtx-ui .home-demo-copy small,.rtx-ui .home-card-action{font:var(--rtx-caption);letter-spacing:0}
+.rtx-ui .home-demo{border-radius:var(--radius-sm);border-color:var(--border-color-base)}
+.rtx-ui .mechanical-challenge{padding:var(--spacing-density-2xl);margin-bottom:var(--spacing-density-2xl);border:1px solid var(--border-color-base);background:var(--background-color-surface-raised)}
+.rtx-ui .mechanical-challenge h2{font:var(--rtx-title);letter-spacing:0;margin-block:var(--spacing-density-md)}
+.rtx-ui .mechanical-challenge .eyebrow{display:none}
+.rtx-ui .mechanical-challenge p,.rtx-ui .mechanical-agent-panel p{font:var(--rtx-body)}
+.rtx-ui .mechanical-challenge small{font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui .mechanical-agent-panel{padding:var(--spacing-density-2xl);margin:0;border-top:1px solid var(--border-color-base)}
+.rtx-ui .mechanical-agent-panel h3{font:var(--rtx-title)}
+.rtx-ui .mechanical-design-table :is(th,td){padding:var(--spacing-density-lg) var(--spacing-density-xl);border-color:var(--border-color-base);font:var(--rtx-body)}
+.rtx-ui .mechanical-design-table :is(th,td):nth-child(n+2):nth-child(-n+4){text-align:right;font-variant-numeric:tabular-nums}
+.rtx-ui .mechanical-design-table tr[data-recommended=true]{background:transparent}
+.rtx-ui .mechanical-design-table tr[data-recommended=true] td:first-child{border-left:2px solid var(--border-color-brand)}
+.rtx-ui #mech-run{background:var(--background-color-interaction-hover);color:var(--text-color-primary);border:1px solid var(--border-color-interaction-base)}
+.rtx-ui .mechanical-agent-panel li:before{content:none}
+.rtx-ui body[data-demo=celestial] .intro{padding-block:var(--spacing-density-xl)}
+.rtx-ui body[data-demo=mechanical] .intro{padding-block:var(--spacing-density-xl)}
+.rtx-ui body[data-demo=mechanical] .intro h1{font:var(--font-weight-bold) var(--text-28)/var(--leading-lh-125) var(--font-sans)}
+.rtx-ui body[data-demo=celestial] .intro h1{font:var(--font-weight-bold) var(--text-28)/var(--leading-lh-125) var(--font-sans)}
+.rtx-ui body[data-demo=celestial] .intro p{font:var(--rtx-body)}
+.rtx-ui .celestial-view-heading,.rtx-ui .celestial-command-heading{font:var(--rtx-caption);letter-spacing:0}
+.rtx-ui body[data-demo=celestial] .celestial-results{padding:var(--spacing-density-2xl)}
+.rtx-ui body[data-demo=celestial] .celestial-results h3{font:var(--rtx-title);letter-spacing:0}
+.rtx-ui body[data-demo=celestial] .celestial-results p{font:var(--rtx-body)}
+.rtx-ui #celestial-object-info{background:color-mix(in srgb,var(--background-color-surface-overlay) 93%,transparent);border-color:var(--border-color-base);backdrop-filter:blur(12px)}
+.rtx-ui footer{font:var(--rtx-caption);letter-spacing:0;color:var(--text-color-secondary);border-color:var(--border-color-base);margin-block:var(--spacing-density-3xl)}
+@media(max-width:900px){.rtx-ui .nv-masthead-note{display:none}.rtx-ui .nv-app-nav{padding-inline:var(--spacing-density-md)}.rtx-ui .nv-app-nav .nav-item{padding-inline:var(--spacing-density-lg)}.rtx-ui .nv-masthead-top{padding-inline:var(--spacing-density-xl);gap:var(--spacing-density-xl)}}
+@media(max-width:600px){.rtx-ui .nv-runtime small{display:none}.rtx-ui .nv-runtime>span{font:var(--rtx-caption)}.rtx-ui .nv-product{padding-left:var(--spacing-density-lg);font:var(--font-weight-bold) var(--text-18)/1.22222 var(--font-sans)}.rtx-ui .nv-logo img{width:100px;height:auto}.rtx-ui .intro h1,.rtx-ui .home-hero h1{font:var(--font-weight-bold) var(--text-28)/var(--leading-lh-125) var(--font-sans)}.rtx-ui .intro{padding-block:var(--spacing-density-xl)}.rtx-ui .mechanical-challenge-action{margin-top:var(--spacing-density-xl)}.rtx-ui .celestial-cost-overview{gap:var(--spacing-density-xl)}.rtx-ui .panel-heading{padding:var(--spacing-density-xl)}}
+@media(prefers-reduced-motion:reduce){.rtx-ui button{transition:none}}
+@media(max-width:650px){.rtx-ui body[data-demo=celestial] .celestial-viewport:has(>#celestial-frame:not([hidden])){min-height:0}}
+.rtx-ui #celestial-query-actions{display:flex;align-items:flex-end;gap:var(--spacing-density-md)}
+.rtx-ui #celestial-query-actions .run{flex:1;min-width:0}
+.rtx-ui #celestial-dictate{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;height:52px;padding:0;background:var(--background-color-interaction-base);color:var(--text-color-primary);border:1px solid var(--border-color-interaction-base)}
+.rtx-ui #celestial-dictate:hover:not(:disabled){background:var(--background-color-interaction-hover);border-color:var(--border-color-interaction-hover)}
+.rtx-ui #celestial-dictate .dictation-stop{display:none}
+.rtx-ui #celestial-dictate[data-recording=true]{border-color:var(--border-color-brand);background:var(--background-color-accent-green-subtle);color:var(--text-color-accent-green)}
+.rtx-ui #celestial-dictate[data-recording=true] .dictation-stop{display:block}
+.rtx-ui #celestial-dictate[data-recording=true] .dictation-microphone{display:none}
+.rtx-ui .celestial-dictation-help{display:flex;align-items:center;gap:var(--spacing-density-xl);min-height:40px}
+.rtx-ui #celestial-dictation-status{flex:1;font:var(--rtx-caption);color:var(--text-color-secondary);margin:var(--spacing-density-md) 0}
+.rtx-ui #celestial-dictation-status[data-error=true]{color:var(--text-color-feedback-danger)}
+.rtx-ui #celestial-dictation-cancel{font:var(--rtx-caption);padding:var(--spacing-density-md);background:transparent;color:var(--text-color-primary);border:1px solid var(--border-color-interaction-base)}
+@media(min-width:651px){.rtx-ui .celestial-query-row{grid-template-columns:minmax(0,1fr) 228px}}
+.rtx-ui .celestial-dictation-wave{display:flex;align-items:center;gap:var(--spacing-density-md);flex:none;color:var(--color-chart-data-categorical-1)}
+.rtx-ui #celestial-dictation-wave-svg{display:block;width:144px;height:32px;overflow:hidden}
+.rtx-ui #celestial-dictation-wave-svg rect{fill:currentColor;transition:y .06s linear,height .06s linear}
+.rtx-ui #celestial-dictation-level{font:var(--rtx-caption);color:var(--text-color-secondary);min-width:3.5em}
+@media(max-width:650px){.rtx-ui .celestial-dictation-help{flex-wrap:wrap;gap:0 var(--spacing-density-lg)}.rtx-ui #celestial-dictation-status{flex-basis:100%}.rtx-ui .celestial-dictation-wave{flex:1;min-width:0}.rtx-ui #celestial-dictation-wave-svg{width:128px;max-width:35vw}.rtx-ui #celestial-dictation-cancel{flex:none}}
+@media(prefers-reduced-motion:reduce){.rtx-ui #celestial-dictation-wave-svg rect{transition:none}}
+.rtx-ui #device-summary{display:inline-flex;align-items:center;gap:var(--spacing-density-md);flex:0 1 auto;max-width:340px;margin-left:auto;padding:var(--spacing-density-md) var(--spacing-density-lg);border:1px solid var(--border-color-base);background:transparent;color:var(--text-color-primary);font:var(--rtx-caption)}
+.rtx-ui #device-summary:hover{background:var(--background-color-interaction-hover)}
+.rtx-ui #device-summary svg{flex:none}
+.rtx-ui #device-summary-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtx-ui .device-popover{inset:auto;position:fixed;top:72px;right:24px;box-sizing:border-box;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 96px);margin:0;padding:var(--spacing-density-2xl);overflow:auto;background:var(--background-color-surface-overlay);color:var(--text-color-primary);border:1px solid var(--border-color-base);border-radius:var(--radius-sm);box-shadow:var(--shadow-lg)}
+.rtx-ui .device-popover-heading{display:flex;justify-content:space-between;align-items:center;gap:var(--spacing-density-xl)}
+.rtx-ui .device-popover h2{font:var(--font-weight-bold) var(--text-20)/var(--leading-lh-125) var(--font-sans)}
+.rtx-ui #device-close{width:40px;min-height:40px;padding:0;font:var(--rtx-title);background:transparent;color:var(--text-color-primary);border:1px solid var(--border-color-interaction-base)}
+.rtx-ui #device-name{font:var(--rtx-body);color:var(--text-color-secondary);margin-block:var(--spacing-density-lg) var(--spacing-density-2xl)}
+.rtx-ui #device-specs{margin:0}
+.rtx-ui #device-specs>div{display:grid;grid-template-columns:minmax(100px,.75fr) minmax(0,1.25fr);gap:var(--spacing-density-xl);padding-block:var(--spacing-density-lg);border-top:1px solid var(--border-color-base)}
+.rtx-ui #device-specs dt{font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui #device-specs dd{margin:0;font:var(--rtx-label);line-height:var(--leading-lh-150);overflow-wrap:anywhere}
+.rtx-ui #device-note{font:var(--rtx-caption);color:var(--text-color-secondary);margin:var(--spacing-density-xl) 0 0}
+@media(max-width:1100px){.rtx-ui .nv-masthead-note{display:none}}
+@media(max-width:650px){.rtx-ui #device-summary{flex:none;width:40px;height:40px;padding:0;justify-content:center;margin-left:auto}.rtx-ui #device-summary-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rtx-ui .nv-masthead-top .nv-runtime{display:none}.rtx-ui .device-popover{top:72px;right:16px;padding:var(--spacing-density-xl)}}
+.rtx-ui .celestial-viewport.mars-active>:not(#celestial-mars-view){visibility:hidden;pointer-events:none}
+.rtx-ui .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.rtx-ui #celestial-query-actions:has(#celestial-mars-cancel:not([hidden]))>:not(#celestial-mars-cancel){display:none}
+.rtx-ui #celestial-mars-cancel{width:100%}
+.rtx-ui #celestial-workspace:has(.mars-active) #celestial-results,.rtx-ui #celestial-workspace:has(.mars-active) #celestial-export{display:none}
+.rtx-ui #celestial-workspace:has(.mars-active) #celestial-mouse-help{display:none}
+.rtx-ui #celestial-mars-view{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;padding:0;background:var(--background-color-surface-sunken);animation:mars-view-enter .35s ease-out}
+.rtx-ui #celestial-mars-controls-panel{padding:16px 24px;border-bottom:1px solid var(--border-color-base);background:var(--background-color-surface-raised)}
+.rtx-ui #mars-launch-options{padding:12px 24px;border-bottom:1px solid var(--border-color-base)}
+.rtx-ui .celestial-mars-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none}
+.rtx-ui .celestial-mars-heading strong{font:var(--rtx-label)}
+.rtx-ui .celestial-mars-heading small{display:block;font:var(--rtx-caption);color:var(--text-color-secondary);margin-top:4px}
+.rtx-ui :is(#celestial-mars-view,#celestial-mars-controls-panel) button,.rtx-ui #celestial-mars-cancel{min-height:40px;padding:8px 12px;border:1px solid var(--border-color-interaction-base);background:var(--background-color-surface-raised);color:var(--text-color-primary);font:var(--rtx-label)}
+.rtx-ui :is(#celestial-mars-view,#celestial-mars-controls-panel) button:disabled{opacity:.5;cursor:default}
+.rtx-ui #celestial-mars-media{position:relative;display:flex;flex:1;min-height:0;overflow:hidden;gap:12px}
+.rtx-ui #celestial-mars-native-stage{position:relative;flex:1;min-width:0;min-height:0}
+.rtx-ui #celestial-mars-plot{display:block;width:100%;height:100%;overflow:visible}
+.rtx-ui #celestial-mars-native-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;touch-action:none;cursor:grab;user-select:none}
+.rtx-ui #celestial-mars-native-status{position:absolute;inset:0;display:grid;place-content:center;padding:24px;margin:0;background:var(--background-color-surface-sunken);font:var(--rtx-body);text-align:center;color:var(--text-color-secondary)}
+.rtx-ui .celestial-mars-modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;flex:none}
+.rtx-ui #celestial-mars-camera-controls{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-left:auto;flex:1 1 600px;min-width:0;max-width:100%}
+.rtx-ui #celestial-mars-camera-controls>div{display:flex;gap:4px;flex-wrap:wrap;min-width:0;max-width:100%}
+.rtx-ui #celestial-mars-camera-controls label{display:flex;align-items:center;gap:7px;font:var(--rtx-caption);white-space:nowrap}
+.rtx-ui #celestial-mars-camera-controls input{width:16px;height:16px;accent-color:var(--color-brand)}
+.rtx-ui #mars-surface-help{flex-basis:100%;font:var(--rtx-caption);color:var(--text-color-secondary);max-width:100%}
+.rtx-ui #mars-object-info{flex:0 0 clamp(230px,28%,290px);overflow:auto;min-height:0;border:1px solid var(--border-color-base);background:color-mix(in srgb,var(--background-color-surface-overlay) 93%,transparent);font:var(--rtx-caption);scrollbar-width:thin}
+.rtx-ui #mars-object-info .object-info-heading{padding:12px 14px;background:var(--background-color-surface-raised)}
+.rtx-ui #mars-object-info h3{font:var(--rtx-label);font-size:20px}
+.rtx-ui #mars-object-context,.rtx-ui .mars-object-note{padding:0 14px;margin:12px 0;font:var(--rtx-caption);line-height:1.6;color:var(--text-color-secondary)}
+.rtx-ui #mars-object-data{padding:0 14px 14px;line-height:1.6}
+.rtx-ui #mars-object-data h4{font:var(--rtx-label);margin:12px 0}
+.rtx-ui #mars-object-data dl{margin:0}
+.rtx-ui #mars-object-data .object-fact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--border-color-base)}
+.rtx-ui #mars-object-data dt{color:var(--text-color-secondary)}
+.rtx-ui #mars-object-data dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.rtx-ui #mars-object-data .object-section{padding:10px 0;border-bottom:1px solid var(--border-color-base)}
+.rtx-ui #mars-object-data summary{cursor:pointer}
+.rtx-ui #mars-object-data pre{white-space:pre-wrap;overflow-wrap:anywhere;font:var(--rtx-caption)}
+@media(max-width:650px){.rtx-ui #celestial-mars-media{flex-direction:column}.rtx-ui #mars-object-info{flex:0 0 auto;max-height:210px}}
+.rtx-ui #celestial-mars-native-frame.dragging{cursor:grabbing}
+@media(max-width:900px){.rtx-ui #celestial-mars-camera-controls{margin-left:0}}
+.rtx-ui :is(#celestial-mars-view,#celestial-mars-controls-panel) button[aria-pressed="true"]{border-color:var(--color-brand);color:var(--color-brand)}
+.rtx-ui #celestial-mars-plot text{font:13px var(--font-sans);paint-order:stroke;stroke:var(--background-color-surface-sunken);stroke-width:3px;stroke-linejoin:round}
+.rtx-ui .celestial-mars-progress{display:flex;justify-content:space-between;gap:12px;font:var(--rtx-caption);flex:none}
+.rtx-ui #celestial-mars-timeline{width:100%;min-height:24px;margin:4px 0 8px;accent-color:var(--color-brand);flex:none}
+.rtx-ui .celestial-mars-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+.rtx-ui #celestial-mars-phase{font:var(--rtx-caption);color:var(--text-color-secondary);margin-left:8px}
+.rtx-ui #celestial-mars-phase.mission-arrived{color:var(--color-brand)}
+.rtx-ui #celestial-mars-arrival{position:absolute;z-index:3;left:16px;bottom:16px;display:flex;align-items:flex-start;gap:16px;width:560px;max-width:calc(100% - 32px);max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;padding:24px;border:1px solid var(--color-brand);border-top:4px solid var(--color-brand);background:color-mix(in srgb,var(--background-color-surface-overlay) 98%,transparent);box-shadow:0 12px 40px #0009;animation:mars-arrival-enter .3s ease-out}
+.rtx-ui #celestial-mars-arrival small{display:block;font:var(--rtx-caption);font-size:10px;letter-spacing:1px;color:var(--color-brand)}
+.rtx-ui #celestial-mars-arrival strong{display:block;margin-top:6px;font:var(--rtx-label);font-size:26px;line-height:1.2}
+.rtx-ui #celestial-mars-arrival p{margin:5px 0 0;font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui #celestial-mars-arrival .mars-arrival-content{min-width:0}
+.rtx-ui #celestial-mars-arrival .mars-arrival-date{font:var(--rtx-body);color:var(--text-color-primary);margin-top:10px}
+.rtx-ui #celestial-mars-arrival h4{font:var(--rtx-label);margin:16px 0 6px}
+.rtx-ui .mars-arrival-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.rtx-ui .mars-arrival-metrics dt{font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui .mars-arrival-metrics dd{margin:4px 0 0;font:var(--rtx-title);font-size:22px;color:var(--text-color-primary)}
+.rtx-ui #celestial-mars-arrival ul{list-style:none;margin:12px 0;padding:0;font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui #celestial-mars-arrival li+li{margin-top:8px}
+.rtx-ui #celestial-mars-arrival #mars-arrival-boundary{padding-left:10px;border-left:2px solid var(--color-brand);margin-top:12px}
+.rtx-ui #celestial-mars-arrival .mars-arrival-limit{margin-top:14px;padding-top:10px;border-top:1px solid var(--border-color-base)}
+.rtx-ui .mars-arrival-mark{position:relative;flex:none;width:56px;height:56px;color:var(--color-brand)}
+.rtx-ui .mars-arrival-mark svg{display:block;width:100%;height:100%}
+.rtx-ui .mars-arrival-mark:before,.rtx-ui .mars-arrival-mark:after{content:"";position:absolute;inset:4px;border:1px solid currentColor;border-radius:50%;opacity:0;animation:mars-arrival-ping 1.1s ease-out 2}
+.rtx-ui .mars-arrival-mark:after{animation-delay:.35s}
+@keyframes mars-arrival-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mars-arrival-ping{from{opacity:.7;transform:scale(.7)}to{opacity:0;transform:scale(1.5)}}
+@media(max-width:650px){.rtx-ui #celestial-mars-arrival{left:12px;bottom:12px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);padding:16px;gap:10px}.rtx-ui #celestial-mars-arrival strong{font-size:22px}.rtx-ui .mars-arrival-mark{width:32px;height:32px}.rtx-ui .mars-arrival-metrics{grid-template-columns:1fr 1fr;gap:10px}.rtx-ui .mars-arrival-metrics>div:last-child{grid-column:1/-1}.rtx-ui .mars-arrival-metrics dd{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.rtx-ui #celestial-mars-arrival,.rtx-ui .mars-arrival-mark:before,.rtx-ui .mars-arrival-mark:after{animation:none}}
+.rtx-ui .celestial-mars-details{padding:20px 24px;border-top:1px solid var(--border-color-base);font:var(--rtx-body)}
+.rtx-ui .celestial-mars-details h3{font:var(--rtx-label)}
+.rtx-ui .celestial-mars-details p{font:var(--rtx-caption);line-height:1.6;color:var(--text-color-secondary)}
+.rtx-ui .celestial-mars-details summary{min-height:40px;padding-block:12px;cursor:pointer;font:var(--rtx-label)}
+.rtx-ui #celestial-mars-checks>div{display:grid;grid-template-columns:minmax(140px,1fr) 2fr;gap:16px;padding:8px 0;border-top:1px solid var(--border-color-base)}
+.rtx-ui #celestial-mars-checks dt{font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui #celestial-mars-checks dd{margin:0;font:var(--rtx-caption)}
+.rtx-ui #celestial-mars-answers section{margin-top:16px;border-top:1px solid var(--border-color-base);padding-top:16px}
+.rtx-ui #celestial-mars-boundary{border-left:2px solid var(--color-brand);padding-left:12px}
+@keyframes mars-view-enter{from{opacity:0}to{opacity:1}}
+@media(max-width:900px){.rtx-ui #celestial-mars-controls-panel{padding:12px}.rtx-ui .celestial-mars-heading{align-items:flex-start}.rtx-ui #celestial-mars-phase{margin:4px 0 0;width:100%}.rtx-ui #celestial-mars-checks>div{display:block}.rtx-ui #celestial-mars-checks dd{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.rtx-ui #celestial-mars-view{animation:none}}
+
+/* Give the sky priority over repeated headings and supporting copy. */
+@media(min-width:901px){
+ .rtx-ui body[data-demo=celestial] .intro{padding:12px 0}
+ .rtx-ui body[data-demo=celestial] .intro h1{font:var(--rtx-title);margin:0}
+ .rtx-ui body[data-demo=celestial] .intro p,
+ .rtx-ui body[data-demo=celestial] .results>.panel-heading{display:none}
+ .rtx-ui body[data-demo=celestial] .celestial-command-bar{padding:8px 16px}
+ .rtx-ui body[data-demo=celestial] .celestial-query-bar{padding:10px 16px}
+ .rtx-ui body[data-demo=celestial] .celestial-query-bar p{font:var(--rtx-caption);margin:4px 0}
+ .rtx-ui body[data-demo=celestial] .celestial-dictation-help{min-height:24px}
+ .rtx-ui body[data-demo=celestial] .celestial-query-bar>.input-help{font:var(--rtx-caption);line-height:18px}
+ .rtx-ui body[data-demo=celestial] #celestial-question-slot label{margin-bottom:4px}
+ .rtx-ui body[data-demo=celestial] #celestial-question-slot #prompt{height:52px;min-height:52px}
+ .rtx-ui body[data-demo=celestial] #celestial-dictation-status{margin:4px 0}
+}
+.rtx-ui #celestial-expand{padding:8px 12px;color:var(--text-color-primary);background:var(--background-color-interaction-base);border:1px solid var(--border-color-interaction-base)}
+.rtx-ui #celestial-expand:hover{background:var(--background-color-interaction-hover)}
+.rtx-ui .results:fullscreen{box-sizing:border-box;width:100%;height:100%;padding:0;border:0;border-radius:0;overflow:auto;background:var(--background-color-surface-sunken)}
+.rtx-ui .results:fullscreen>:not(#celestial-workspace),
+.rtx-ui .results:fullscreen #celestial-workspace>.celestial-view-heading,
+.rtx-ui .results:fullscreen #celestial-workspace>.celestial-runtime-details,
+.rtx-ui .results:fullscreen #celestial-mouse-help{display:none}
+.rtx-ui body[data-demo=celestial] .results:fullscreen .celestial-viewport{height:var(--celestial-fitted-height,70dvh);min-height:0}
+@media(max-width:650px){
+ .rtx-ui .celestial-command-heading>div{flex-wrap:wrap;gap:8px}
+ .rtx-ui .celestial-command-heading #celestial-agent-status{margin-right:auto}
+}
+
+/* Every Celestial experiment uses the same scene area, including Mars modes. */
+.rtx-ui body[data-demo=celestial] .celestial-viewport,
+.rtx-ui body[data-demo=celestial] .celestial-viewport:has(#celestial-object-info.object-group:not([hidden])){height:var(--celestial-fitted-height,clamp(280px,55svh,680px));min-height:0;display:block}
+.rtx-ui body[data-demo=celestial] .celestial-viewport>img,
+.rtx-ui body[data-demo=celestial] .celestial-viewport:has(#celestial-object-info.object-group:not([hidden]))>img{height:100%;max-height:none;object-fit:contain}
+.rtx-ui body[data-demo=celestial] .celestial-viewport #celestial-object-info.object-group{position:absolute;top:12px;left:12px;margin:0;width:min(340px,calc(100% - 24px));max-height:calc(100% - 90px)}
+.rtx-ui body[data-demo=celestial] .celestial-viewport:has(#celestial-object-info.object-group:not([hidden])) #celestial-view-notice{position:absolute;bottom:14px;left:14px;right:14px;margin:0;width:auto}
+@media(max-width:650px){
+ .rtx-ui body[data-demo=celestial] .celestial-viewport #celestial-object-info,
+ .rtx-ui #mars-object-info{position:absolute;z-index:4;top:12px;left:12px;margin:0;width:min(300px,calc(100% - 24px));max-height:min(240px,70%)}
+}
+
+.celestial-viewport>.sunrise-overlay{position:absolute;z-index:5;left:14px;bottom:14px;bottom:calc(anchor(--sky-notice top, 6px) + 8px);width:min(270px,calc(100% - 36px));padding:12px 16px;text-align:left;background:#111e;border:1px solid #555;pointer-events:none}
+.celestial-viewport>.sunrise-overlay small,.celestial-viewport>.sunrise-overlay span{display:block;font-size:11px;line-height:1.6;color:#ccc}
+.sunrise-overlay strong{display:block;font-size:24px;color:#fff;font-variant-numeric:tabular-nums;margin:6px 0}
+.sunrise-overlay progress{display:block;width:100%;height:5px;margin:8px 0;accent-color:#76b900}
+@media(max-width:650px){.celestial-viewport>.sunrise-overlay{left:10px;width:215px;padding:10px 12px}.sunrise-overlay strong{font-size:20px}}
+
+/* Mission instruments: numerical model readouts, never a live spacecraft feed. */
+.rtx-ui #mars-flight-dashboard{position:absolute;z-index:2;top:16px;right:16px;width:350px;max-width:calc(100% - 32px);max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;padding:16px 18px;border:1px solid var(--border-color-base);border-top:2px solid var(--color-brand);background:color-mix(in srgb,var(--background-color-surface-overlay) 95%,transparent);box-shadow:0 8px 30px #0006;font:var(--rtx-caption);text-align:left}
+.rtx-ui .mars-flight-header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--text-color-secondary);font-size:10px;letter-spacing:1px}
+.rtx-ui .mars-flight-header strong{color:var(--color-brand);font-size:10px;text-align:right}
+.rtx-ui .mars-flight-header strong:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:6px;background:currentColor}
+.rtx-ui #mars-flight-dashboard[data-moving=true] .mars-flight-header strong:before{animation:mission-signal 1.2s ease-in-out infinite alternate}
+.rtx-ui .mars-flight-clock{padding:12px 0;border-bottom:1px solid var(--border-color-base)}
+.rtx-ui .mars-flight-clock>span{display:block;font-size:10px;color:var(--text-color-secondary);letter-spacing:.6px}
+.rtx-ui #mars-flight-clock{display:block;font-variant-numeric:tabular-nums}
+.rtx-ui #mars-flight-date{display:block;margin-top:6px;font-size:14px;color:var(--text-color-primary)}
+.rtx-ui #mars-flight-time{display:block;font:600 30px/1.2 Consolas,'Courier New',monospace;letter-spacing:1px;color:var(--text-color-primary)}
+.rtx-ui :is(.mars-flight-counters,.mars-flight-readings){display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.rtx-ui #mars-flight-dashboard dt{font-size:10px;color:var(--text-color-secondary)}
+.rtx-ui #mars-flight-dashboard dd{margin:4px 0 0;color:var(--text-color-primary);font:600 12px/1.5 Consolas,'Courier New',monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rtx-ui .mars-flight-readings dd>span{font-size:23px;color:#8ce8fa}
+.rtx-ui .mars-flight-readings small{display:block;font:var(--rtx-caption);font-size:10px;white-space:normal;color:var(--text-color-secondary)}
+.rtx-ui #mars-flight-instruments{border-top:1px solid var(--border-color-base);padding-top:8px}
+.rtx-ui #mars-flight-instruments>summary{font-size:11px;color:var(--text-color-secondary);cursor:pointer}
+.rtx-ui .mars-flight-progress-label{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--text-color-secondary);margin-top:10px}
+.rtx-ui .mars-flight-progress-label strong{color:var(--color-brand);font-variant-numeric:tabular-nums}
+.rtx-ui #mars-flight-progress{display:block;width:100%;height:5px;margin:7px 0;accent-color:var(--color-brand)}
+.rtx-ui #mars-flight-dashboard p{max-width:none;margin:5px 0 0;font-size:10px;line-height:1.5;color:var(--text-color-secondary);text-align:left}
+.rtx-ui #mars-flight-dashboard .mars-flight-model{color:var(--text-color-disabled,var(--text-color-secondary))}
+.rtx-ui #celestial-mars-view #celestial-mars-arrival-close{position:absolute;top:8px;right:10px;min-height:32px;min-width:32px;padding:0;border:0;background:transparent;color:var(--text-color-primary);font-size:24px;line-height:1;cursor:pointer}
+.rtx-ui #celestial-mars-view #celestial-mars-arrival-close:hover{background:var(--background-color-interaction-hover)}
+@keyframes mission-signal{to{opacity:.35}}
+@media(max-width:650px){.rtx-ui #mars-flight-dashboard{top:12px;right:12px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);padding:12px 14px}.rtx-ui #mars-flight-time{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.rtx-ui #mars-flight-dashboard[data-moving=true] .mars-flight-header strong:before{animation:none}}

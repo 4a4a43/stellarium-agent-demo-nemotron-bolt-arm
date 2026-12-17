@@ -1,0 +1,2491 @@
+{
+  "AsterismMgr.asterismLineThickness": {
+    "type": "integer",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "AsterismMgr.fontSize": {
+    "type": "integer",
+    "minimum": 6,
+    "maximum": 48
+  },
+  "AsterismMgr.isolateAsterismSelected": {
+    "type": "boolean"
+  },
+  "AsterismMgr.linesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "AsterismMgr.linesDisplayed": {
+    "type": "boolean"
+  },
+  "AsterismMgr.linesFadeDuration": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "AsterismMgr.namesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "AsterismMgr.namesDisplayed": {
+    "type": "boolean"
+  },
+  "AsterismMgr.namesFadeDuration": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "AsterismMgr.rayHelperThickness": {
+    "type": "integer",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "AsterismMgr.rayHelpersColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "AsterismMgr.rayHelpersDisplayed": {
+    "type": "boolean"
+  },
+  "AsterismMgr.rayHelpersFadeDuration": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "ConstellationMgr.artDisplayed": {
+    "type": "boolean"
+  },
+  "ConstellationMgr.artFadeDuration": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "ConstellationMgr.artIntensity": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+  },
+  "ConstellationMgr.boundariesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "ConstellationMgr.boundariesDisplayed": {
+    "type": "boolean"
+  },
+  "ConstellationMgr.boundariesFadeDuration": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "ConstellationMgr.boundariesThickness": {
+    "type": "integer",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "ConstellationMgr.flagConstellationPick": {
+    "type": "boolean"
+  },
+  "ConstellationMgr.fontSize": {
+    "type": "integer",
+    "minimum": 6,
+    "maximum": 48
+  },
+  "ConstellationMgr.hullsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "ConstellationMgr.hullsDisplayed": {
+    "type": "boolean"
+  },
+  "ConstellationMgr.hullsFadeDuration": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "ConstellationMgr.hullsThickness": {
+    "type": "integer",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "ConstellationMgr.isolateSelected": {
+    "type": "boolean"
+  },
+  "ConstellationMgr.linesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "ConstellationMgr.linesDisplayed": {
+    "type": "boolean"
+  },
+  "ConstellationMgr.linesFadeDuration": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "ConstellationMgr.lunarSystemColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "ConstellationMgr.lunarSystemDisplayed": {
+    "type": "boolean"
+  },
+  "ConstellationMgr.lunarSystemFadeDuration": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "ConstellationMgr.lunarSystemThickness": {
+    "type": "integer",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "ConstellationMgr.namesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "ConstellationMgr.namesDisplayed": {
+    "type": "boolean"
+  },
+  "ConstellationMgr.namesFadeDuration": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "ConstellationMgr.zodiacColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "ConstellationMgr.zodiacDisplayed": {
+    "type": "boolean"
+  },
+  "ConstellationMgr.zodiacFadeDuration": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "ConstellationMgr.zodiacThickness": {
+    "type": "integer",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "GridLinesMgr.antisolarPointColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.antisolarPointDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.apexPointsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.apexPointsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.azimuthalGridColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.azimuthalGridDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.celestialJ2000PolesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.celestialJ2000PolesDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.celestialPolesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.celestialPolesDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.circumpolarCirclesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.circumpolarCirclesDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.colureLinesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.colureLinesDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.colurePartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.colurePartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.currentVerticalLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.currentVerticalLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.currentVerticalPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.currentVerticalPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticDatesLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticGridColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.eclipticGridDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticJ2000GridColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.eclipticJ2000GridDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticJ2000LineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.eclipticJ2000LineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticJ2000PartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticJ2000PartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticJ2000PolesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.eclipticJ2000PolesDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.eclipticLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.eclipticPolesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.eclipticPolesDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.equatorGridColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.equatorGridDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.equatorJ2000GridColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.equatorJ2000GridDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.equatorJ2000LineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.equatorJ2000LineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.equatorJ2000PartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.equatorJ2000PartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.equatorLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.equatorLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.equatorPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.equatorPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.equinoxJ2000PointsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.equinoxJ2000PointsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.equinoxPointsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.equinoxPointsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.fixedEquatorGridColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.fixedEquatorGridDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.fixedEquatorLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.fixedEquatorLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.fixedEquatorPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.fixedEquatorPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.galacticCenterColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.galacticCenterDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.galacticEquatorLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.galacticEquatorLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.galacticEquatorPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.galacticEquatorPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.galacticGridColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.galacticGridDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.galacticPolesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.galacticPolesDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.gridSpacingMultiplier": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "GridLinesMgr.gridlinesDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.horizonPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.horizonPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.horizonLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.invariablePlaneLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.invariablePlaneLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.lineThickness": {
+    "type": "number",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "GridLinesMgr.longitudeLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.longitudeLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.longitudePartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.longitudePartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.meridianLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.meridianLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.meridianPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.meridianPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.partThickness": {
+    "type": "number",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "GridLinesMgr.penumbraCircleColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.penumbraCircleDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.pointSize": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "GridLinesMgr.precessionCirclesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.precessionCirclesDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.precessionPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.precessionPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.primeVerticalLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.primeVerticalLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.primeVerticalPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.primeVerticalPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.quadratureLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.quadratureLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.solarEquatorLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.solarEquatorLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.solarEquatorPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.solarEquatorPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.solsticeJ2000PointsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.solsticeJ2000PointsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.solsticePointsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.solsticePointsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.supergalacticEquatorLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.supergalacticEquatorLineDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.supergalacticEquatorPartsDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.supergalacticEquatorPartsLabeled": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.supergalacticGridColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.supergalacticGridDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.supergalacticPolesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.supergalacticPolesDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.umbraCenterPointDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.umbraCircleColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.umbraCircleDisplayed": {
+    "type": "boolean"
+  },
+  "GridLinesMgr.zenithNadirColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "GridLinesMgr.zenithNadirDisplayed": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.atmosphereDisplayed": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.atmosphereEclipseSimulationQuality": {
+    "type": "integer",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "LandscapeMgr.atmosphereNoScatter": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.atmosphereShowMySkyStoppedWithError": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.cardinalPointsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "LandscapeMgr.cardinalPointsDisplayed": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.currentLandscapeID": {
+    "type": "string",
+    "choices": "landscapes"
+  },
+  "LandscapeMgr.flagAtmosphereMultipleScattering": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.flagAtmospherePseudoMirror": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.flagAtmosphereSingleScattering": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.flagAtmosphereZeroOrderScattering": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.flagEnvironmentAutoEnabling": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.flagLandscapeAutoSelection": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.flagLandscapeSetsMinimalBrightness": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.flagLandscapeUseMinimalBrightness": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.flagLandscapeUseTransparency": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.flagPolyLineDisplayedOnly": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.fogDisplayed": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.illuminationDisplayed": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.labelAngle": {
+    "type": "integer",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "LandscapeMgr.labelColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "LandscapeMgr.labelFontSize": {
+    "type": "integer",
+    "minimum": 6,
+    "maximum": 48
+  },
+  "LandscapeMgr.labelsDisplayed": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.landscapeDisplayed": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.landscapeTransparency": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+  },
+  "LandscapeMgr.ordinal16WRPointsDisplayed": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.ordinal32WRPointsDisplayed": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.ordinalPointsDisplayed": {
+    "type": "boolean"
+  },
+  "LandscapeMgr.polyLineColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "LandscapeMgr.polyLineThickness": {
+    "type": "integer",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "MilkyWay.color": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "MilkyWay.flagMilkyWayDisplayed": {
+    "type": "boolean"
+  },
+  "MilkyWay.intensity": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+  },
+  "MilkyWay.saturation": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+  },
+  "NebulaMgr.activeGalaxiesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.bipolarNebulaeColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.blLacObjectsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.blazarsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.catalogFilters": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 2147483647
+  },
+  "NebulaMgr.circlesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.clustersColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.darkNebulaeColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.emissionNebulaeColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.emissionObjectsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.flagAdditionalNamesDisplayed": {
+    "type": "boolean"
+  },
+  "NebulaMgr.flagDesignationLabels": {
+    "type": "boolean"
+  },
+  "NebulaMgr.flagHintDisplayed": {
+    "type": "boolean"
+  },
+  "NebulaMgr.flagOutlinesDisplayed": {
+    "type": "boolean"
+  },
+  "NebulaMgr.flagShowOnlyNamedDSO": {
+    "type": "boolean"
+  },
+  "NebulaMgr.flagSurfaceBrightnessArcsecUsage": {
+    "type": "boolean"
+  },
+  "NebulaMgr.flagSurfaceBrightnessShortNotationUsage": {
+    "type": "boolean"
+  },
+  "NebulaMgr.flagSurfaceBrightnessUsage": {
+    "type": "boolean"
+  },
+  "NebulaMgr.flagTypeFiltersUsage": {
+    "type": "boolean"
+  },
+  "NebulaMgr.flagUseSizeLimits": {
+    "type": "boolean"
+  },
+  "NebulaMgr.galaxiesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.galaxyClustersColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.globularClustersColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.hintsAmount": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+  },
+  "NebulaMgr.hintsBrightness": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "NebulaMgr.hintsProportional": {
+    "type": "boolean"
+  },
+  "NebulaMgr.hydrogenRegionsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.interactingGalaxiesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.interstellarMatterColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.labelsAmount": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+  },
+  "NebulaMgr.labelsBrightness": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "NebulaMgr.labelsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.maxSizeLimit": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "NebulaMgr.minSizeLimit": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "NebulaMgr.molecularCloudsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.nebulaeColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.openClustersColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.planetaryNebulaeColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.possiblePlanetaryNebulaeColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.possibleQuasarsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.protoplanetaryNebulaeColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.quasarsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.radioGalaxiesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.reflectionNebulaeColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.regionsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.starCloudsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.starsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.stellarAssociationsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.supernovaCandidatesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.supernovaRemnantCandidatesColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.supernovaRemnantsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.symbioticStarsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NebulaMgr.typeFilters": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 2147483647
+  },
+  "NebulaMgr.youngStellarObjectsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NomenclatureMgr.flagHideLocalNomenclature": {
+    "type": "boolean"
+  },
+  "NomenclatureMgr.flagOutlineCraters": {
+    "type": "boolean"
+  },
+  "NomenclatureMgr.flagShowNomenclature": {
+    "type": "boolean"
+  },
+  "NomenclatureMgr.flagShowTerminatorZoneOnly": {
+    "type": "boolean"
+  },
+  "NomenclatureMgr.nomenclatureColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "NomenclatureMgr.specialNomenclatureOnlyDisplayed": {
+    "type": "boolean"
+  },
+  "NomenclatureMgr.terminatorMaxAltitude": {
+    "type": "integer",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "NomenclatureMgr.terminatorMinAltitude": {
+    "type": "integer",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.AYc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.AYt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Axc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Axt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Ayc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Ayt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.BYc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.BYt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Bxc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Bxt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Byc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Byt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.CYc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.CYt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Cxc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Cxt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Cyc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Cyt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.DYc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.DYt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Dxc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Dxt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Dyc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Dyt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.EYc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.EYt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Exc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Ext": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Eyc": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.Eyt": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.T": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.flagGuiPublic": {
+    "type": "boolean"
+  },
+  "Skylight.flagSchaefer": {
+    "type": "boolean"
+  },
+  "Skylight.zX11": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zX12": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zX13": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zX21": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zX22": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zX23": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zX24": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zX31": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zX32": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zX33": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zX34": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY11": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY12": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY13": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY21": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY22": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY23": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY24": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY31": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY32": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY33": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "Skylight.zY34": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SolarSystem.cometsOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.cubewanosOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.dwarfPlanetsOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.earthOrbitColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.earthShadowEnlargementDanjon": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagDrawMoonHalo": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagDrawSunHalo": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagDynamicMoonScale": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagHints": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagIsolatedOrbits": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagIsolatedTrails": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagMarkers": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagMinorBodyScale": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagMoonScale": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagOrbits": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagOrbitsWithMoons": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagPermanentOrbits": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagPermanentSolarCorona": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagPlanetScale": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagPlanetsOrbits": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagPlanetsOrbitsOnly": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagPointer": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagShowObjSelfShadows": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagSunScale": {
+    "type": "boolean"
+  },
+  "SolarSystem.flagUseObjModels": {
+    "type": "boolean"
+  },
+  "SolarSystem.grsDrift": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SolarSystem.grsJD": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SolarSystem.grsLongitude": {
+    "type": "integer",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SolarSystem.interstellarOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.jupiterOrbitColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.labelsAmount": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 10
+  },
+  "SolarSystem.labelsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.labelsDisplayed": {
+    "type": "boolean"
+  },
+  "SolarSystem.majorPlanetsOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.markerMagThreshold": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SolarSystem.marsOrbitColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.maxTrailPoints": {
+    "type": "integer",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SolarSystem.mercuryOrbitColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.minorBodyScale": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "SolarSystem.minorPlanetsOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.moonScale": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "SolarSystem.moonScaleMaxFov": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "SolarSystem.moonScaleMinFov": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "SolarSystem.moonsOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.neptuneOrbitColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.numberIsolatedTrails": {
+    "type": "integer",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SolarSystem.oortCloudObjectsOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.orbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.orbitsThickness": {
+    "type": "integer",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "SolarSystem.planetScale": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "SolarSystem.planetsDisplayed": {
+    "type": "boolean"
+  },
+  "SolarSystem.plutinosOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.pointerColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.saturnOrbitColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.scatteredDiskObjectsOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.sednoidsOrbitsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.sunScale": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "SolarSystem.trailsColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.trailsDisplayed": {
+    "type": "boolean"
+  },
+  "SolarSystem.trailsThickness": {
+    "type": "integer",
+    "minimum": 0.1,
+    "maximum": 10
+  },
+  "SolarSystem.uranusOrbitColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SolarSystem.venusOrbitColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SpecialMarkersMgr.compassMarksColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SpecialMarkersMgr.compassMarksDisplayed": {
+    "type": "boolean"
+  },
+  "SpecialMarkersMgr.fovCenterMarkerColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SpecialMarkersMgr.fovCenterMarkerDisplayed": {
+    "type": "boolean"
+  },
+  "SpecialMarkersMgr.fovCircularMarkerColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SpecialMarkersMgr.fovCircularMarkerDisplayed": {
+    "type": "boolean"
+  },
+  "SpecialMarkersMgr.fovCircularMarkerSize": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SpecialMarkersMgr.fovRectangularMarkerColor": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "SpecialMarkersMgr.fovRectangularMarkerDisplayed": {
+    "type": "boolean"
+  },
+  "SpecialMarkersMgr.fovRectangularMarkerHeight": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SpecialMarkersMgr.fovRectangularMarkerRotationAngle": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SpecialMarkersMgr.fovRectangularMarkerWidth": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "SporadicMeteorMgr.zhr": {
+    "type": "integer",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "StarMgr.flagAdditionalNamesDisplayed": {
+    "type": "boolean"
+  },
+  "StarMgr.flagDblStarsDesignation": {
+    "type": "boolean"
+  },
+  "StarMgr.flagDesignationLabels": {
+    "type": "boolean"
+  },
+  "StarMgr.flagHIPDesignation": {
+    "type": "boolean"
+  },
+  "StarMgr.flagLabelsDisplayed": {
+    "type": "boolean"
+  },
+  "StarMgr.flagStarsDisplayed": {
+    "type": "boolean"
+  },
+  "StarMgr.flagVarStarsDesignation": {
+    "type": "boolean"
+  },
+  "StarMgr.labelsAmount": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 10
+  },
+  "StelCore.currentProjectionTypeKey": {
+    "type": "string",
+    "choices": "projections"
+  },
+  "StelMovementMgr.equatorialMount": {
+    "type": "boolean"
+  },
+  "StelMovementMgr.flagAutoZoomOutResetsDirection": {
+    "type": "boolean"
+  },
+  "StelMovementMgr.flagIndicationMountMode": {
+    "type": "boolean"
+  },
+  "StelMovementMgr.userMaxFov": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "StelMovementMgr.viewportHorizontalOffsetTarget": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "StelMovementMgr.viewportVerticalOffsetTarget": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "StelObjectMgr.objectPointerVisibility": {
+    "type": "boolean"
+  },
+  "StelSkyCultureMgr.currentSkyCultureID": {
+    "type": "string",
+    "choices": "cultures"
+  },
+  "StelSkyCultureMgr.flagOverrideUseCommonNames": {
+    "type": "boolean"
+  },
+  "StelSkyCultureMgr.flagUseAbbreviatedNames": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.absoluteStarScale": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "StelSkyDrawer.atmospherePressure": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1100
+  },
+  "StelSkyDrawer.atmosphereTemperature": {
+    "type": "number",
+    "minimum": -100,
+    "maximum": 100
+  },
+  "StelSkyDrawer.customNebulaMagLimit": {
+    "type": "number",
+    "minimum": -30,
+    "maximum": 30
+  },
+  "StelSkyDrawer.customPlanetMagLimit": {
+    "type": "number",
+    "minimum": -30,
+    "maximum": 30
+  },
+  "StelSkyDrawer.customStarMagLimit": {
+    "type": "number",
+    "minimum": -30,
+    "maximum": 30
+  },
+  "StelSkyDrawer.daylightLabelThreshold": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "StelSkyDrawer.extinctionCoefficient": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "StelSkyDrawer.flagDrawBigStarHalo": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.flagDrawSunAfterAtmosphere": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.flagEarlySunHalo": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.flagForcedTwinkle": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.flagLuminanceAdaptation": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.flagNebulaMagnitudeLimit": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.flagPlanetMagnitudeLimit": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.flagStarMagnitudeLimit": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.flagStarSpiky": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.flagStarTwinkle": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.flagTfromK": {
+    "type": "boolean"
+  },
+  "StelSkyDrawer.lightPollutionLuminance": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "StelSkyDrawer.relativeStarScale": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "StelSkyDrawer.turbidity": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "StelSkyDrawer.twinkleAmount": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+  },
+  "StelToneReproducer.displayAdaptationLuminance": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "StelToneReproducer.displayGamma": {
+    "type": "number",
+    "minimum": -10000,
+    "maximum": 10000
+  },
+  "StelToneReproducer.flagSRGB": {
+    "type": "boolean"
+  },
+  "StelToneReproducer.flagUseTmGamma": {
+    "type": "boolean"
+  },
+  "StelToneReproducer.inputScale": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "StelToneReproducer.maxDisplayLuminance": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "StelToneReproducer.worldAdaptationLuminance": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100
+  },
+  "ZodiacalLight.color": {
+    "type": "array",
+    "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "minItems": 3,
+    "maxItems": 3
+  },
+  "ZodiacalLight.flagZodiacalLightDisplayed": {
+    "type": "boolean"
+  },
+  "ZodiacalLight.intensity": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+  },
+  "StelApp.nightMode": {
+    "type": "boolean"
+  },
+  "StelCore.flipHorz": {
+    "type": "boolean"
+  },
+  "StelCore.flipVert": {
+    "type": "boolean"
+  },
+  "StelCore.flagGravityLabels": {
+    "type": "boolean"
+  },
+  "Oculars.enableCCD": {
+    "type": "boolean"
+  },
+  "Oculars.enableOcular": {
+    "type": "boolean"
+  },
+  "Oculars.flagGuiPanelEnabled": {
+    "type": "boolean"
+  },
+  "Oculars.flagScalingFOVForCCD": {
+    "type": "boolean"
+  },
+  "Oculars.flagAutoLimitMagnitude": {
+    "type": "boolean"
+  },
+  "Oculars.flagHideGridsLines": {
+    "type": "boolean"
+  },
+  "Exoplanets.showExoplanets": {
+    "type": "boolean"
+  },
+  "Exoplanets.flagHabitableMode": {
+    "type": "boolean"
+  },
+  "Exoplanets.flagShowExoplanetsDesignations": {
+    "type": "boolean"
+  },
+  "Satellites.flagHintsVisible": {
+    "type": "boolean"
+  },
+  "Satellites.flagLabelsVisible": {
+    "type": "boolean"
+  },
+  "Satellites.flagOrbitLines": {
+    "type": "boolean"
+  },
+  "Oculars.selectedTelescopeIndex": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 2
+  },
+  "Oculars.selectedOcularIndex": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 1
+  },
+  "Oculars.selectedCCDIndex": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 0
+  },
+  "Oculars.selectedLensIndex": {
+    "type": "integer",
+    "minimum": -1,
+    "maximum": -1
+  },
+  "Oculars.selectedCCDRotationAngle": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 360
+  }
+}

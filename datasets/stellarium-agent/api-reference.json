@@ -1,0 +1,66 @@
+{
+  "reviewedOn": "2026-10-26",
+  "requestedUrl": "https://stellarium.org/doc/1.x/",
+  "documentedVersionLabel": "1.2",
+  "documentationGenerationDate": "2022-12-25",
+  "applicationTargetVersion": "26.3",
+  "scope": "Focused architectural and API review, not a crawl of every class or a claim of runtime support for every method.",
+  "authority": "Installed runtime discovery plus the typed app allowlist and native validators determine executable capabilities; old documentation is design reference.",
+  "sources": [
+    {
+      "url": "https://stellarium.org/doc/1.x/",
+      "title": "Developers documentation",
+      "scope": "Architecture: main view, core services, modules, property/action systems, GUI and scripting"
+    },
+    {
+      "url": "https://stellarium.org/doc/1.x/classStelPropertyMgr.html",
+      "title": "StelPropertyMgr",
+      "scope": "Registered property discovery, value access and notifications"
+    },
+    {
+      "url": "https://stellarium.org/doc/1.x/classStelMovementMgr.html",
+      "title": "StelMovementMgr",
+      "scope": "Tracking, panning, movement duration and zoom parameters"
+    },
+    {
+      "url": "https://stellarium.org/doc/1.x/classStelObjectMgr.html",
+      "title": "StelObjectMgr",
+      "scope": "Object-module registration, name matching and selection"
+    },
+    {
+      "url": "https://stellarium.org/doc/1.x/classStelMainScriptAPI.html",
+      "title": "StelMainScriptAPI",
+      "scope": "Script-level date/time and global functions; distinct from native HTTP/core APIs"
+    },
+    {
+      "url": "https://stellarium.org/doc/1.x/classStelCore.html",
+      "title": "StelCore",
+      "scope": "Coordinate frames, projections, refraction and Julian-day clock rates"
+    },
+    {
+      "url": "https://stellarium.org/doc/1.x/remoteControlDoc.html",
+      "title": "RemoteControl plugin overview",
+      "scope": "HTTP control and property-based integration"
+    },
+    {
+      "url": "https://stellarium.org/doc/1.x/remoteControlApi.html",
+      "title": "RemoteControl HTTP API",
+      "scope": "Status, view, time, focus, objects, properties, locations and installed choices"
+    },
+    {
+      "url": "https://stellarium.org/en_GB/docs.html",
+      "title": "Official documentation version index",
+      "scope": "Published version families and head/development documentation caveat"
+    }
+  ],
+  "localMapping": {
+    "adapter": "core/stellarium-agent/adapter.mjs",
+    "controlSchema": "core/stellarium-agent/control-specs.json",
+    "typedControlsAtReview": 460,
+    "namedVisualAliasesAtReview": 36,
+    "agentTools": "core/tools/planetarium-tools.mjs",
+    "scenarios": "core/tools/scenario-tools.mjs"
+  },
+  "runtimeDownloadsAdded": false,
+  "newCapabilitiesEnabledByThisReview": false
+}

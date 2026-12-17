@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as map from '../public/lensing-map.js';
+for(const [w,h] of [[3000,900],[392,810]])test(`rectangular isotropic field ${w}x${h}`,()=>{assert.equal(typeof map.fieldGeometry,'function');const f=map.fieldGeometry(512,w,h);assert.ok(Math.abs(f.width/f.height-w/h)<.004);assert.equal(Math.min(f.width,f.height),512);assert.equal(f.horizontalArcsec/f.width,f.verticalArcsec/f.height);});

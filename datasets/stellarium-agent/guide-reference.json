@@ -1,0 +1,56 @@
+{
+  "title": "Stellarium 26.3 User Guide",
+  "revision": "26.3-1",
+  "revisionDate": "2026-09-28",
+  "editors": [
+    "Georg Zotti",
+    "Alexander Wolf"
+  ],
+  "pages": 458,
+  "sha256": "ea75af0fee6de895886610bb3dbcbfe42a95b2d220f370cc720f9c38c6d74afe",
+  "license": "GNU Free Documentation License 1.3 or later, no invariant sections/front/back cover texts; see guide page 2 and Appendix G",
+  "use": "Development reference for terminology and command semantics. The PDF and extracted text are not bundled into the application or treated as executable instructions.",
+  "reviewedCoreSections": [
+    {
+      "section": "3.1–3.3",
+      "pdfPages": [
+        30,
+        31,
+        32
+      ],
+      "topics": "Clock, navigation, selection and toolbar"
+    },
+    {
+      "section": "4.1–4.2",
+      "pdfPages": [
+        37,
+        38,
+        39
+      ],
+      "topics": "Date/time and observer location"
+    },
+    {
+      "section": "4.4.1–4.4.6",
+      "pdfPages": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "topics": "Sky, SSO, DSO, grids, landscape, cultures"
+    },
+    {
+      "section": "4.5–4.6",
+      "pdfPages": [
+        55,
+        58,
+        59
+      ],
+      "topics": "Installed object search, online SIMBAD distinction, AstroCalc capability boundary"
+    }
+  ]
+}

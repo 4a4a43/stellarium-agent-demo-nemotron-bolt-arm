@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "node": {
+    "version": "26.13.1",
+    "asset": "node-v26.13.1-win-arm64.zip"
+  },
+  "stellarium": {
+    "version": "26.3",
+    "asset": "stellarium-26.3-qt6-arm64.exe",
+    "sourceRevision": "3f23cf3a1a59523a9c7b1ec4540c33bca77addfa"
+  },
+  "ollama": {
+    "version": "0.40.20",
+    "asset": "OllamaSetup.exe",
+    "tag": "nvidia-bolt-e4b-gguf-exp:q4-k-m",
+    "digest": "ad05ee19aa07e4401f4be6d2e95f0366aad1414cfccabbb2587df6c0895173e3",
+    "manifestAsset": "ollama-variant-manifest.json",
+    "manifestPath": "manifests-v2/ollama.com/library/nvidia-bolt-e4b-gguf-exp/q4-k-m",
+    "blobs": [
+      {
+        "sha256": "4532e7c3033aed29f2e7f2ba571665416e42ae4bbad6f37768d0023f45a21f9e",
+        "bytes": 155,
+        "parts": [
+          "ollama-4532e7c3033a-01.part"
+        ]
+      },
+      {
+        "sha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+        "bytes": 6180446208,
+        "parts": [
+          "ollama-c8af2b8aea10-01.part",
+          "ollama-c8af2b8aea10-02.part",
+          "ollama-c8af2b8aea10-03.part",
+          "ollama-c8af2b8aea10-04.part"
+        ]
+      },
+      {
+        "sha256": "12676d8ac954b7653ebef80a350a9bbde4d51f017851cb8e41c9651c73f0ee9b",
+        "bytes": 46,
+        "parts": [
+          "ollama-12676d8ac954-01.part"
+        ]
+      }
+    ],
+    "publisherRevision": "0e5d71fc20036486786f71befa103d23a97b79b1"
+  },
+  "files": {
+    "LICENSE.OpenMDW-1.1.txt": {
+      "bytes": 2619,
+      "sha256": "2ab44b68365473c112f5092211a38f231cb23e50de68b75a13369adbd76a74df"
+    },
+    "node-v26.13.1-win-arm64.zip": {
+      "bytes": 37036542,
+      "sha256": "181ebe431b90787113a9e4fc80d38ce86d37888a353a0386de44d2872e48cb97"
+    },
+    "NVIDIA-model-card.md": {
+      "bytes": 59009,
+      "sha256": "8a06cc67a204a173512f631b7eb8325c220236c543ee5007ecbecddeec272b20"
+    },
+    "ollama-12676d8ac954-01.part": {
+      "bytes": 46,
+      "sha256": "12676d8ac954b7653ebef80a350a9bbde4d51f017851cb8e41c9651c73f0ee9b"
+    },
+    "ollama-4532e7c3033a-01.part": {
+      "bytes": 155,
+      "sha256": "4532e7c3033aed29f2e7f2ba571665416e42ae4bbad6f37768d0023f45a21f9e"
+    },
+    "ollama-c8af2b8aea10-01.part": {
+      "bytes": 1600000000,
+      "sha256": "243b29842ea38acb04ca9f2e970052a547c4f8b7761c63865383ab55aa0a3894"
+    },
+    "ollama-c8af2b8aea10-02.part": {
+      "bytes": 1600000000,
+      "sha256": "94d565f3b6e29959bc3f3a7a122438211adf5e9ebf7fb59a9663c2f7504b08d5"
+    },
+    "ollama-c8af2b8aea10-03.part": {
+      "bytes": 1600000000,
+      "sha256": "2d4007939a59d356a30460eb018aff3afcd33f10a89cedb3cccceb1c715794d2"
+    },
+    "ollama-c8af2b8aea10-04.part": {
+      "bytes": 1380446208,
+      "sha256": "f930ccf937fe28357dbcc7ba200e9d8475446da9a5073abbc960d34ac87edbb9"
+    },
+    "ollama-variant-manifest.json": {
+      "bytes": 640,
+      "sha256": "ad05ee19aa07e4401f4be6d2e95f0366aad1414cfccabbb2587df6c0895173e3"
+    },
+    "OllamaSetup.exe": {
+      "bytes": 1980834808,
+      "sha256": "9bad5bb70e724b74c084e924fc4e89e99aafca0f90b6dee95c39b05dd58edd26"
+    },
+    "stellarium-26.3-qt6-arm64.exe": {
+      "bytes": 457224640,
+      "sha256": "06deb597dd6e1f6cc6e3bb2399df98369cdc61028eef61862bb3a49045ab75ec"
+    },
+    "stellarium-26.3-source.tar.gz": {
+      "bytes": 596199510,
+      "sha256": "be4d75130e3215676901ad47bbfee1aeae51b5023c858a9ba8b28db9db30149d"
+    }
+  }
+}

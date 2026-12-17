@@ -1,0 +1,38 @@
+.rtx-ui .mars-main{max-width:1440px;margin:0 auto;padding:24px clamp(16px,3vw,32px) 48px}
+.rtx-ui .mars-main .intro{padding:16px 0 24px}
+.rtx-ui .mars-kicker{font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui .mars-main h1{font:var(--font-weight-bold) var(--text-36)/var(--leading-lh-125) var(--font-sans);margin:8px 0 12px}
+.rtx-ui .mars-brief{display:flex;gap:32px;justify-content:space-between;align-items:center;padding:24px}
+.rtx-ui .mars-brief h2,.rtx-ui .mars-explanation h2{font:var(--rtx-title)}
+.rtx-ui .mars-brief p{max-width:760px;margin:12px 0}
+.rtx-ui .mars-brief small,.rtx-ui .mars-view-note,.rtx-ui .mars-details{font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui .mars-actions{display:flex;flex-direction:column;gap:12px;flex:none}
+.rtx-ui .mars-main button{min-height:40px;padding:12px 18px;border:1px solid var(--border-color-interaction-base);background:var(--background-color-surface-raised);color:var(--text-color-primary);font:var(--rtx-label)}
+.rtx-ui #mars-calculate{background:var(--color-brand);color:#000;border-color:var(--color-brand)}
+.rtx-ui #mars-calculate:disabled{opacity:.6}
+.rtx-ui #mars-status{margin:16px 0;color:var(--text-color-secondary)}
+.rtx-ui #mars-status[data-error=true]{color:var(--text-color-feedback-danger)}
+.rtx-ui .mars-view{background:var(--background-color-surface-sunken)}
+.rtx-ui .mars-plot-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.rtx-ui .mars-badge{font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui #mars-plot{display:block;width:100%;max-height:68dvh;min-height:300px;font-family:var(--font-sans)}
+.rtx-ui #mars-plot text{fill:var(--text-color-primary);paint-order:stroke;stroke:var(--background-color-surface-sunken);stroke-width:4px;stroke-linejoin:round}
+.rtx-ui #mars-plot path{fill:none;vector-effect:non-scaling-stroke}
+.rtx-ui .mars-legend{display:flex;flex-wrap:wrap;gap:24px;padding:12px 24px;font:var(--rtx-caption)}
+.rtx-ui .mars-legend i{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:8px}
+.mars-key-earth{background:#8aa8c1}.mars-key-mars{background:#c58b71}.mars-key-flight{background:var(--color-brand)}
+.rtx-ui .mars-view-note{padding:0 24px 16px;margin:0}
+.rtx-ui .mars-readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:24px 0}
+.rtx-ui .mars-readouts dt,.rtx-ui .mars-details dt{font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui .mars-readouts dd{margin:8px 0 0;font:var(--rtx-title)}
+.rtx-ui .mars-readouts small{display:block;font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui .mars-boundary{padding:16px;border-left:3px solid var(--color-brand);background:var(--background-color-surface-raised)}
+.rtx-ui .mars-explanation{max-width:960px;margin:24px 0}
+.rtx-ui .mars-explanation p{margin:12px 0;line-height:1.6}
+.rtx-ui #mars-notice{font:var(--rtx-caption);color:var(--text-color-secondary)}
+.rtx-ui .mars-details{padding-top:16px;border-top:1px solid var(--border-color-base);overflow-wrap:anywhere}
+.rtx-ui .mars-details summary{cursor:pointer;color:var(--text-color-primary);font:var(--rtx-label);min-height:40px}
+.rtx-ui #mars-validation>div{display:grid;grid-template-columns:minmax(160px,1fr) 2fr;gap:16px;padding:8px 0}
+.rtx-ui #mars-validation dd{margin:0}
+.rtx-ui .mars-details a{display:block;margin:16px 0;color:var(--text-color-primary)}
+@media(max-width:800px){.rtx-ui .mars-brief{align-items:stretch;flex-direction:column;gap:16px}.rtx-ui .mars-readouts{grid-template-columns:1fr 1fr}.rtx-ui .mars-main h1{font-size:28px}.rtx-ui #mars-plot{min-width:640px;min-height:260px}.rtx-ui .mars-legend{gap:12px;padding-inline:16px}.rtx-ui #mars-validation>div{display:block}.rtx-ui #mars-validation dd{margin-top:4px}}

@@ -1,0 +1,20 @@
+export const basicCommands=Object.freeze([
+  "Show the galactic grid, remove the atmosphere, and get rid of the ground.",
+  "turn on the constellation lines, boundaries, and labels.",
+  "Turn on the constellations and the constellation boundaries.",
+  "Turn on the celestial artwork.",
+  "Turn off the celestial artwork including its boundaries and labels and then turn on the zodiac.",
+  "Ok, turn the zodiac and constellation lines off and let's go to Mars, and zoom in.",
+  "Tell me about Mars.",
+  "Can you tell me why Mars is red?",
+  "Can you zoom in on Phobos?",
+  "Give me facts about Phobos.",
+  "Now, lets go to Saturn, then zoom in.",
+  "Now let's go to the Andromeda galaxy and zoom in.",
+  "Tell me about the Andromeda Galaxy.",
+  "Show me the Horsehead Nebula and zoom in.",
+  "Tell me about the Horsehead Nebula.",
+  "Go to the moon, then zoom in.",
+  "Give me facts about our Moon.",
+  "Reset view."
+]);

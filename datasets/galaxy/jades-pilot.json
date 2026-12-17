@@ -1,0 +1,296 @@
+{
+  "version": "jades-pilot-1",
+  "imageId": "gi09",
+  "release": "JADES FitsMap DR5 imaging / NIRSpec DR4 catalog snapshot",
+  "acquiredUtc": "2026-10-20T22:28:39.012Z",
+  "selection": "At most 16 distinct-position A/B redshift records within a single 2048-pixel cutout; not complete.",
+  "registration": {
+    "type": "Shared official FitsMap raster and marker grid, independently checked against supplied TAN WCS",
+    "x0": 22016,
+    "globalTop": 29184,
+    "size": 2048,
+    "tileZoom": 8,
+    "worldSize": 65536,
+    "pixelScaleArcsec": 0.029994759,
+    "headerSha256": "68c140beb15045ec7d9b1baff41a90b7a080beb541543d071eeb5ac4e589390e",
+    "maxResidualPixels": 2.7060742888970806e-9
+  },
+  "references": [
+    "https://jades-survey.github.io/scientists/data.html",
+    "https://jades.herts.ac.uk/DR4/Readme_DR4_catalogues.md"
+  ],
+  "objects": [
+    {
+      "id": "goods-s-deephst_10011378",
+      "raDeg": 53.11928984887793,
+      "decDeg": -27.799004499570092,
+      "position": [
+        0.6477852928614016,
+        0.3985163425660936
+      ],
+      "spectroscopicRedshift": 2.577143170402586,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-deephst_10011378.cbor",
+      "sourceSha256": "024fe1f23ee81990e83a1fa26df86b7109bf10fb97be613188b7b3186e02965f",
+      "registrationResidualPixels": 2.6236259729355614e-9,
+      "programId": "1210"
+    },
+    {
+      "id": "goods-s-deephst_10013545",
+      "raDeg": 53.124126948138894,
+      "decDeg": -27.79914146528708,
+      "position": [
+        0.39702798726362865,
+        0.4065408904097403
+      ],
+      "spectroscopicRedshift": 4.0363544043627115,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-deephst_10013545.cbor",
+      "sourceSha256": "a74eb4c88c0812d2c909400c27088810b1c4da594469e1f2ef932a7e8b89bdf5",
+      "registrationResidualPixels": 1.2900675011668542e-9,
+      "programId": "1210"
+    },
+    {
+      "id": "goods-s-deephst_8113",
+      "raDeg": 53.12299666379905,
+      "decDeg": -27.801755990502976,
+      "position": [
+        0.4556226290051697,
+        0.559762123807344
+      ],
+      "spectroscopicRedshift": 4.903180542020124,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-deephst_8113.cbor",
+      "sourceSha256": "cfa9b5f6ee29112368483cd12d22f2275a48b5bf89a6b1ed5e52e0b7b0afaedd",
+      "registrationResidualPixels": 8.258211892098188e-10,
+      "programId": "1210"
+    },
+    {
+      "id": "goods-s-deephst_8456",
+      "raDeg": 53.12608318307063,
+      "decDeg": -27.800703979766617,
+      "position": [
+        0.2956184811579128,
+        0.4981123896113768
+      ],
+      "spectroscopicRedshift": 1.88343,
+      "qualityFlag": "B",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in PRISM/CLEAR spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-deephst_8456.cbor",
+      "sourceSha256": "d3658a70a44ca3906f8414925a1ec89b73dc36f4b149ef3d7ef6f1f7ff87cf78",
+      "registrationResidualPixels": 5.978916068326403e-10,
+      "programId": "1210"
+    },
+    {
+      "id": "goods-s-deephst_8784",
+      "raDeg": 53.12234290573949,
+      "decDeg": -27.79959507005463,
+      "position": [
+        0.48951333333737246,
+        0.4331235974501677
+      ],
+      "spectroscopicRedshift": 2.342379170240725,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-deephst_8784.cbor",
+      "sourceSha256": "6729d9e52a399380b24c4f6ba0befd7497c1fecb34866d7345b07038d970bff5",
+      "registrationResidualPixels": 1.1183752771897197e-9,
+      "programId": "1210"
+    },
+    {
+      "id": "goods-s-deephst_9343",
+      "raDeg": 53.12873556587608,
+      "decDeg": -27.79787167758234,
+      "position": [
+        0.15811187145656724,
+        0.3321333640207449
+      ],
+      "spectroscopicRedshift": 5.4410252774533685,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-deephst_9343.cbor",
+      "sourceSha256": "81905b0f721ca4826b6a5a3ffcedc88530a4471818c94f699f5f2a99db9c2ecc",
+      "registrationResidualPixels": 1.326066979224552e-9,
+      "programId": "1210"
+    },
+    {
+      "id": "goods-s-deephst_9422",
+      "raDeg": 53.12175498847799,
+      "decDeg": -27.797634364680725,
+      "position": [
+        0.5199920219078784,
+        0.3182186231348467
+      ],
+      "spectroscopicRedshift": 5.9338302218003145,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-deephst_9422.cbor",
+      "sourceSha256": "d22873e3b0b6156b7a80d45efffe7e61899307529c4855a5f7e201c9fa50a096",
+      "registrationResidualPixels": 4.3736010596722527e-10,
+      "programId": "1210"
+    },
+    {
+      "id": "goods-s-deephst_9743",
+      "raDeg": 53.12300483817387,
+      "decDeg": -27.79661121859753,
+      "position": [
+        0.4551983273004758,
+        0.2582579694708045
+      ],
+      "spectroscopicRedshift": 5.438328108681821,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-deephst_9743.cbor",
+      "sourceSha256": "2cdda5ea37f4a3a73d3977fbc601679ec9377b7f9cffdd97e9bbc3618350e130",
+      "registrationResidualPixels": 2.330862986803018e-10,
+      "programId": "1210"
+    },
+    {
+      "id": "goods-s-mediumhst_11184",
+      "raDeg": 53.1187571,
+      "decDeg": -27.806767,
+      "position": [
+        0.675388330122324,
+        0.8534306722880665
+      ],
+      "spectroscopicRedshift": 2.8189119101928,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-mediumhst_11184.cbor",
+      "sourceSha256": "39691358513acfa0647203f5a755280eb52316ddb05610e5e488ef8bb57878f3",
+      "registrationResidualPixels": 9.673603869596842e-10,
+      "programId": "1180"
+    },
+    {
+      "id": "goods-s-mediumhst_11238",
+      "raDeg": 53.1283863,
+      "decDeg": -27.8050613,
+      "position": [
+        0.17623738732834582,
+        0.7534730623930432
+      ],
+      "spectroscopicRedshift": 2.4470854230198373,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-mediumhst_11238.cbor",
+      "sourceSha256": "d638765e14a4e87f0965f5a26e998d890379f7bfcaa882beb3fdfd421c3262e2",
+      "registrationResidualPixels": 1.051023347613085e-9,
+      "programId": "1180"
+    },
+    {
+      "id": "goods-s-mediumhst_13878",
+      "raDeg": 53.1264686,
+      "decDeg": -27.8070863,
+      "position": [
+        0.2756498361153028,
+        0.8721423781217954
+      ],
+      "spectroscopicRedshift": 5.427022277132455,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-mediumhst_13878.cbor",
+      "sourceSha256": "c061ebd45f9933f8fe980dbde2c038ee7e15eea8c862f458a6e81cd27dcafe60",
+      "registrationResidualPixels": 2.7060742888970806e-9,
+      "programId": "1180"
+    },
+    {
+      "id": "goods-s-mediumhst_14137",
+      "raDeg": 53.12247,
+      "decDeg": -27.805923,
+      "position": [
+        0.48292380644313226,
+        0.803965509710741
+      ],
+      "spectroscopicRedshift": 5.774853844672157,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-mediumhst_14137.cbor",
+      "sourceSha256": "3f4e9d79f5f1d53d45b7cb6918582e22e107cc0016a4c0e6a4d5adaee4864b76",
+      "registrationResidualPixels": 1.4168561394448249e-9,
+      "programId": "1180"
+    },
+    {
+      "id": "goods-s-mediumjwst_10011258",
+      "raDeg": 53.1204457,
+      "decDeg": -27.8040125,
+      "position": [
+        0.5878598723763151,
+        0.6920037208456513
+      ],
+      "spectroscopicRedshift": 2.3457879252180645,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-mediumjwst_10011258.cbor",
+      "sourceSha256": "74ec3c0e3ddc39302830e00fd967aed6d389d967dcae45f15c445528eb578506",
+      "registrationResidualPixels": 1.3788371622102005e-9,
+      "programId": "1286"
+    },
+    {
+      "id": "goods-s-mediumjwst_10011355",
+      "raDeg": 53.1198757,
+      "decDeg": -27.7993634,
+      "position": [
+        0.6174140105709398,
+        0.41954854868201963
+      ],
+      "spectroscopicRedshift": 1.4129871110741665,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-mediumjwst_10011355.cbor",
+      "sourceSha256": "1d27473e6c31b46d2767fd1ca89b9c1d639101a3242d9adde43f1bab8a971854",
+      "registrationResidualPixels": 1.6093934706481338e-9,
+      "programId": "1180"
+    },
+    {
+      "id": "goods-s-mediumjwst_10013316",
+      "raDeg": 53.1244399,
+      "decDeg": -27.8004242,
+      "position": [
+        0.3808054581861313,
+        0.4817144593553859
+      ],
+      "spectroscopicRedshift": 3.705599130894618,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-mediumjwst_10013316.cbor",
+      "sourceSha256": "3c7c6f39af0603aae1de3cde7129e35fb54c96c49af02496c92ddaa97dad0bb6",
+      "registrationResidualPixels": 4.3588998380437724e-10,
+      "programId": "1180"
+    },
+    {
+      "id": "goods-s-mediumjwst_111015",
+      "raDeg": 53.1207781,
+      "decDeg": -27.801645,
+      "position": [
+        0.5706311641810657,
+        0.5532584743893949
+      ],
+      "spectroscopicRedshift": 2.6294322450652787,
+      "qualityFlag": "A",
+      "qualityMeaning": "Highly robust: emission lines with signal-to-noise greater than 5 in R≈1000 spectra.",
+      "redshiftUncertainty": null,
+      "sourceUrl": "https://jades.idies.jhu.edu/goods-s/catalog_assets/nirspec_DR4/goods-s-mediumjwst_111015.cbor",
+      "sourceSha256": "68a94c955d664d01a791cfd6e95211856801fe038721cf4c1aa804e5ab1bd349",
+      "registrationResidualPixels": 4.697361842138045e-10,
+      "programId": "1286"
+    }
+  ]
+}

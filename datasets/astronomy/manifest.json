@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "synthetic-1",
+  "canonicalization": "JSON array of [time.toFixed(12),flux.toFixed(12)] strings",
+  "datasets": [
+    {
+      "id": "planet",
+      "synthetic": true,
+      "source": "Project-authored seeded synthetic photometry",
+      "timeUnit": "day",
+      "fluxUnit": "normalized",
+      "timeOrigin": "elapsed days from synthetic observation start",
+      "normalization": "unit baseline; no analysis-time detrending",
+      "samples": 1800,
+      "spanDays": 29.983333333333334,
+      "cadenceDays": 0.016666666666666607,
+      "sha256": "606315335a6a5fdbfc8040434077cd6a703e8bdddc0dfd5d7be02dedabc7ebd9"
+    },
+    {
+      "id": "binary",
+      "synthetic": true,
+      "source": "Project-authored seeded synthetic photometry",
+      "timeUnit": "day",
+      "fluxUnit": "normalized",
+      "timeOrigin": "elapsed days from synthetic observation start",
+      "normalization": "unit baseline; no analysis-time detrending",
+      "samples": 1800,
+      "spanDays": 29.983333333333334,
+      "cadenceDays": 0.016666666666666607,
+      "sha256": "32d828ee200d077b72fd58dc5747e09ec3bc299a61026dce961677ad6478228d"
+    },
+    {
+      "id": "quiet",
+      "synthetic": true,
+      "source": "Project-authored seeded synthetic photometry",
+      "timeUnit": "day",
+      "fluxUnit": "normalized",
+      "timeOrigin": "elapsed days from synthetic observation start",
+      "normalization": "unit baseline; no analysis-time detrending",
+      "samples": 1800,
+      "spanDays": 29.983333333333334,
+      "cadenceDays": 0.016666666666666607,
+      "sha256": "51731c40a598545e9ecb606873380febb6b6e0f70f3b6b4224d9cfd803009e28"
+    },
+    {
+      "id": "limited",
+      "synthetic": true,
+      "source": "Project-authored seeded synthetic photometry",
+      "timeUnit": "day",
+      "fluxUnit": "normalized",
+      "timeOrigin": "elapsed days from synthetic observation start",
+      "normalization": "unit baseline; no analysis-time detrending",
+      "samples": 240,
+      "spanDays": 3.9833333333333334,
+      "cadenceDays": 0.016666666666666607,
+      "sha256": "46e3bdec6aea004e50a46987d8042606f4c894dddb837de3113b6b1a0ece85ce"
+    }
+  ]
+}

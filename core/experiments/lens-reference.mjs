@@ -1,0 +1,17 @@
+const rad=Math.PI/180,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const angle=(a,b)=>Math.acos(Math.max(-1,Math.min(1,a.reduce((s,x,i)=>s+x*b[i],0)/(Math.hypot(...a)*Math.hypot(...b)))))/rad;
+const alt=v=>Math.atan2(v[2],Math.hypot(...v.slice(0,2)))/rad;
+const keys=['LandscapeMgr.atmosphereDisplayed','LandscapeMgr.landscapeDisplayed','LandscapeMgr.fogDisplayed'];
+export async function captureM31(n,signal,capture,{during,fov=4}={}){const started=Date.now(),flags=during?[...keys,'StarMgr.flagLabelsDisplayed','SolarSystem.labelsDisplayed','NebulaMgr.flagHintDisplayed','StelObjectMgr.objectPointerVisibility']:keys;let original,changed=[],dirty=false,result;
+ async function pose(s){const st=await n.status(s),p=await n.properties(s),vec=JSON.parse((await n.horizontalView(s)).altAz);return {vec,fov:st.view.fov,location:st.location,time:st.time,tracking:p['StelMovementMgr.tracking']?.value,mount:p['StelMovementMgr.equatorialMount']?.value,flags:flags.map(k=>p[k]?.value),selected:(await n.selected(s)).selected};}
+ try{if((await n.selected(signal)).selected)throw Error('Existing selection would be displaced.');original=await pose(signal);const o=original;
+ if(o.location.planet!=='Earth'||o.tracking!==false||o.mount!==false||o.selected||!o.flags.every(x=>typeof x==='boolean')||!(o.fov>=.1&&o.fov<=120&&Math.abs(alt(o.vec))<89))throw Error('Starting camera cannot be restored safely.');
+ dirty=true;for(const [i,k] of flags.entries())if(o.flags[i]){changed.push(k);await n.setProperty(k,false,signal);}await n.catalogFocus('M 31',fov,signal);
+ async function verify(){const {info}=await n.selected(signal),st=await n.status(signal),v=JSON.parse((await n.view(signal)).j2000),a=info?.raJ2000*rad,d=info?.decJ2000*rad,err=angle(v,[Math.cos(a)*Math.cos(d),Math.sin(a)*Math.cos(d),Math.sin(d)]);
+ if(!/^M 31\b/.test(info?.designations)||info?.type!=='galaxy'||!(err<.08&&Math.abs(st.view.fov-fov)<.04))throw Error('M 31 identity, centering or framing did not verify.');return {name:info.name,designations:info.designations,raDeg:info.raJ2000,decDeg:info.decJ2000,centerErrorDeg:err,fovDeg:st.view.fov,utc:st.time.utc,observer:st.location};}
+ const before=await verify(),frame=await capture(),after=await verify();result={status:'verified',before,after,jpeg:frame.bytes.toString('base64'),capturedUtc:new Date(frame.at).toISOString()};if(during)await during(result);
+ }catch(e){result={status:'unavailable',reason:e.message};}
+ finally{if(dirty){const s=AbortSignal.timeout(16000),o=original;try{await n.stopTracking(s);}finally{for(const k of changed.reverse())await n.setProperty(k,true,s);}
+ const camera={altitudeDeg:alt(o.vec),azimuthDeg:(540-Math.atan2(o.vec[1],o.vec[0])/rad)%360,fov:o.fov};await n.scenarioCamera(camera,s);await wait(650);let now=await pose(s),err=angle(now.vec,o.vec);if(err>=.03&&err<.5)await n.scenarioCamera({...camera,altitudeDeg:2*camera.altitudeDeg-alt(now.vec)},s);await wait(750);now=await pose(s);err=angle(now.vec,o.vec);
+ if(!(err<.03&&Math.abs(now.fov-o.fov)<.02&&now.selected===false&&now.tracking===false&&now.mount===o.mount&&JSON.stringify(now.flags)===JSON.stringify(o.flags)&&now.location.latitude===o.location.latitude&&now.location.longitude===o.location.longitude&&now.time.timerate===o.time.timerate&&Math.abs(now.time.jday-o.time.jday-(Date.now()-started)/1000*o.time.timerate)<.001))throw Error('M 31 capture restoration failed verification.');result.restoration={original:o,delayed:now,errorDeg:err};}}
+ signal?.throwIfAborted();return result;}
