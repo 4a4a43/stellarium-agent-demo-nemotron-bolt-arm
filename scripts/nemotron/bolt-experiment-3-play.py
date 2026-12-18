@@ -68,10 +68,25 @@ def main(args):
     print(f'Idle native Earth, galactic grid off, window={baseline}.', flush=True)
     if args.preflight:
         return
+    from native_telemetry import NativeTelemetry
+    with NativeTelemetry.from_renderer(RT, window, baseline) as hud:
+        play(owner, route, baseline, hud)
+
+def play(owner, route, baseline, hud):
     prefix = '/api/celestial/mars-native/'
     call(prefix+'start', {**owner,'presentation':'in-place'}, timeout=60)
     call(prefix+'control', {**owner,'action':'tour'}, timeout=30)
     last, cruise = None, False
+    names = {'earth':'EARTH', 'pullback':'EARTH DEPARTURE', 'reframe':'DEPARTURE',
+             'cruise':'CRUISE', 'mars-center':'MARS IN SIGHT', 'approach':'APPROACH', 'arrival':'INTERCEPT'}
+    utc = lambda value: datetime.fromisoformat(value.replace('Z','+00:00'))
+    intercept = utc(route['arrivalUtc'])
+    def lines(phase):
+        stamp = sky()['native']['time']['utc']
+        remaining = max(0, (intercept-utc(stamp)).total_seconds()) / 86400
+        detail = (f'Time to intercept: {remaining:.1f} days' if phase in ('cruise','mars-center','approach')
+                  else f'Modeled flight: {route["days"]} days')
+        return [f'NEXT STOP: MARS | {names[phase]}', f'Simulated UTC: {stamp[:19].replace("T", " ")}', detail]
     deadline = time.monotonic()+120
     while time.monotonic()<deadline:
         if window() != baseline:
@@ -80,10 +95,13 @@ def main(args):
         phase = s.get('cinematic',{}).get('phase')
         if s.get('error') or s.get('closed'):
             raise RuntimeError(f'Mars stopped: {s.get("error") or phase}')
-        if phase != last:
+        changed = phase != last
+        if changed:
             print(f'Phase: {phase}; fraction: {s.get("fraction")}', flush=True)
             last = phase
             check_grid()
+        if phase in names and phase != 'arrival':
+            hud.update(lambda: lines(phase), force=changed)
         if phase == 'cruise' and 0 < s.get('fraction', 0) < 1:
             cruise = True
         if phase == 'arrival' and s.get('fraction') == 1 and s.get('playing') is False:

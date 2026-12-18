@@ -44,6 +44,11 @@ def main(preflight):
     baseline = pose()
     if baseline[0][0] != 'Earth' or baseline[3] is not False or baseline[4] is not False:
         raise RuntimeError('Expected fixed Earth observer, horizontal mount, and tracking off.')
+    from native_telemetry import NativeTelemetry
+    with NativeTelemetry.from_renderer(rt, window, win) as hud:
+        play(token,samples,baseline,win,path,hud)
+
+def play(token,samples,baseline,win,path,hud):
     endpoint = '/api/celestial/scenario'
     if call(endpoint,{'token':token,'action':'play'}).get('playing') is not True:
         raise RuntimeError('Sunrise playback did not start.')
@@ -58,6 +63,11 @@ def main(preflight):
         if s.get('error'):
             raise RuntimeError(str(s['error']))
         f = s.get('fraction',0)
+        if s.get('playing') and isinstance(s.get('day'), (int,float)) and math.isfinite(s.get('azimuthDeg',math.nan)):
+            bearing = s['azimuthDeg']
+            seen = [v['azimuthDeg'] for v in samples if v['day'] <= s['day']] + [bearing]
+            hud.update([f'SUNRISE | SAN JOSE | {s["date"]}', f'Bearing: {bearing:.1f}° from north',
+                        f'Seen range: {min(seen):.1f}° to {max(seen):.1f}°'])
         if 0<f<1 and not progress:
             print(f'Intermediate progress: {f:.1%}',flush=True)
             progress=True
