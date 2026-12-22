@@ -63,7 +63,7 @@ if($Mode -eq 'Prepare'){
  $helpers='..\..\scripts\nemotron'
  if((Get-Content -LiteralPath $pth) -notcontains $helpers){Add-Content -LiteralPath $pth -Value $helpers -Encoding ASCII}
  RequireArm64 "$pyDir/python.exe"
- & "$pyDir/python.exe" -c 'import ssl,ctypes,urllib.request,runpy; print("Portable ARM64 Python ready")'
+ & "$pyDir/python.exe" -c 'import ssl,ctypes,urllib.request,runpy,native_telemetry; print(31210)'
  if($LASTEXITCODE){throw 'Python smoke failed.'}
  if(!(Test-Path -LiteralPath $ollama)){
  if(!$InstallDependencies){throw 'Ollama missing. Rerun Prepare with -InstallDependencies only after operator approval.'}
