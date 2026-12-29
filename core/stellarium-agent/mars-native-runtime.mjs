@@ -44,12 +44,13 @@ export function validateMarsNativeControl(body){
 // the revalidated server-held route reach this adapter; it is not an agent tool.
 // Keep most of the transfer at cruise tempo. Slow the real Stellarium clock
 // before the disc fills the view, so surface features cannot visibly alias.
-export function createMarsNativePacing(days, cruiseSeconds = MARS_CINEMATIC.flightSeconds) {
+export function createMarsNativePacing(days, cruiseSeconds = MARS_CINEMATIC.flightSeconds, {slowAtCloseup=false}={}) {
   const cruiseRate = days / cruiseSeconds;
   const approachRate = Math.min(cruiseRate, .55);
-  const slowDays = Math.min(6, days / 4);
-  const slowStart = 1 - slowDays / days;
-  const closeupStart = 1 - Math.min(4, slowDays * 2 / 3) / days;
+  const fullSlowDays = Math.min(6, days / 4);
+  const closeupDays = Math.min(4, fullSlowDays * 2 / 3);
+  const slowStart = 1 - (slowAtCloseup ? closeupDays : fullSlowDays) / days;
+  const closeupStart = 1 - closeupDays / days;
   return {
     cruiseRate, approachRate, slowStart, closeupStart,
     rateAt: fraction => fraction >= 1 ? 0 : fraction >= slowStart ? approachRate : cruiseRate,
@@ -58,15 +59,27 @@ export function createMarsNativePacing(days, cruiseSeconds = MARS_CINEMATIC.flig
   };
 }
 
+const SHOW_MARS_INTRO = Object.freeze({earthHoldMs:250,pullbackMs:1000,reframeMs:250});
+// Reserve wall-clock headroom for native preparation, readbacks and settling.
+const SHOW_MARS_CLOCK_SECONDS = 10.5;
+
 export function createNativeMarsPlayer(io,route,{now=()=>performance.now(),interval=setInterval,clear=clearInterval}={}){
-  const pacing = createMarsNativePacing(route.days);
+  const intro = io.inPlace ? SHOW_MARS_INTRO : MARS_CINEMATIC;
+  const standard = createMarsNativePacing(route.days);
+  const slowSeconds = standard.secondsLeft(standard.closeupStart);
+  const introSeconds = (intro.earthHoldMs + intro.pullbackMs + intro.reframeMs) / 1000;
+  const cruiseBudget = SHOW_MARS_CLOCK_SECONDS - introSeconds - slowSeconds;
+  const showPacing = io.inPlace && cruiseBudget > 0
+    ? createMarsNativePacing(route.days, cruiseBudget / standard.closeupStart,{slowAtCloseup:true}) : standard;
+  let pacing = standard;
   let liveRate = pacing.cruiseRate;
  let fraction=0,playing=false,closed=false,error=null,anchor=0,startFraction=0,queue=Promise.resolve(),camera={...DEFAULT_MARS_CAMERA},enhancedStars=false,focusTarget=null,scenePending=false,sceneVersion=0;
  const cinematic={enabled:false,phase:'manual',running:false,remaining:0,started:0,marsLocked:false};
  const first=route.path[0].jd,last=route.path.at(-1).jd;
+ const sampledCruise = () => cinematic.enabled && pacing !== standard && liveRate > pacing.approachRate;
  const snapshot=()=>({fraction,playing,playbackDaysPerSecond:playing?liveRate:0,closed,error,camera:{...camera},enhancedStars,focusTarget,cinematic:{enabled:cinematic.enabled,phase:cinematic.phase,running:cinematic.running},notice:focusTarget?'Native Stellarium · '+focusTarget+' inspection from a virtual observer, not a spacecraft camera.':MARS_NATIVE_NOTICE});
  const enqueue=fn=>{const task=queue.then(async()=>{if(closed)throw Error('Native mission is closed.');return fn();});queue=task.catch(()=>{});return task;};
- const clockFraction = () => playing ? Math.min(1, startFraction + Math.max(0, now() - anchor) * liveRate / (1000 * route.days)) : fraction;
+ const clockFraction = () => playing ? Math.min(sampledCruise()?pacing.slowStart:1, startFraction + Math.max(0, now() - anchor) * liveRate / (1000 * route.days)) : fraction;
  const closeupSeconds = () => Math.max(.1,pacing.secondsLeft(clockFraction())-.6);
  async function position(value){await io.rate(0);await io.epoch(first+(last-first)*value);fraction=value;playing=false;}
  async function freeze(){if(['pullback','reframe','mars-center','approach'].includes(cinematic.phase)){const state=await io.freezeCinematic(cinematic.phase==='approach');camera.fov=state.fov;}}
@@ -77,11 +90,12 @@ export function createNativeMarsPlayer(io,route,{now=()=>performance.now(),inter
   }
   if(playing){await io.rate(0);const jde=await io.jde();fraction=Math.max(0,Math.min(1,(jde-first)/(last-first)));playing=false;}
  }
- async function manual(){if(cinematic.enabled){await freeze();cinematic.enabled=false;cinematic.running=false;cinematic.phase='manual';}}
+ async function manual(){if(cinematic.enabled){await freeze();cinematic.enabled=false;cinematic.running=false;cinematic.phase='manual';if(pacing!==standard){if(playing){const jde=await io.jde();startFraction=Math.max(0,Math.min(1,(jde-first)/(last-first)));liveRate=standard.rateAt(startFraction);await io.rate(liveRate);anchor=now();}pacing=standard;}}}
  async function prepare(){
   await pause();if(fraction!==0)await position(0);
   const state=await io.cinematic('Earth',0);await io.finishCinematic('Earth');camera.fov=state.fov;focusTarget='Earth';
-  Object.assign(cinematic,{enabled:true,phase:'earth',running:false,remaining:MARS_CINEMATIC.earthHoldMs,marsLocked:false});
+  pacing=showPacing;
+  Object.assign(cinematic,{enabled:true,phase:'earth',running:false,remaining:intro.earthHoldMs,marsLocked:false});
  }
  async function play(){
   if(cinematic.enabled&&['earth','pullback','reframe'].includes(cinematic.phase)){
@@ -89,7 +103,7 @@ export function createNativeMarsPlayer(io,route,{now=()=>performance.now(),inter
    if(cinematic.phase!=='earth')await io.cinematic(cinematic.phase==='pullback'?'overview':'reframe',cinematic.remaining/1000);
    cinematic.started=now();cinematic.running=true;return;
   }
-  if(!playing){if(fraction>=1)await position(0);liveRate = pacing.rateAt(fraction); await io.rate(liveRate);anchor=now();startFraction=fraction;playing=true;if(cinematic.enabled){cinematic.phase='cruise';cinematic.running=true;}}
+  if(!playing){if(fraction>=1)await position(0);liveRate = pacing.rateAt(fraction); await io.rate(sampledCruise()?0:liveRate);anchor=now();startFraction=fraction;playing=true;if(cinematic.enabled){cinematic.phase='cruise';cinematic.running=true;}}
  }
  function scene(fn){
   if(scenePending)return;scenePending=true;const version=sceneVersion;
@@ -100,26 +114,40 @@ export function createNativeMarsPlayer(io,route,{now=()=>performance.now(),inter
   if(cinematic.enabled&&cinematic.running&&['earth','pullback','reframe'].includes(cinematic.phase)&&now()-cinematic.started>=cinematic.remaining){
    scene(async version=>{
     if(cinematic.phase==='earth'){
-     Object.assign(cinematic,{phase:'pullback',started:now(),remaining:MARS_CINEMATIC.pullbackMs});
-     const state=await io.cinematic('overview',MARS_CINEMATIC.pullbackMs/1000);if(version!==sceneVersion)return;
+     Object.assign(cinematic,{phase:'pullback',started:now(),remaining:intro.pullbackMs});
+     const state=await io.cinematic('overview',intro.pullbackMs/1000);if(version!==sceneVersion)return;
      camera.fov=state.fov;focusTarget='Earth';cinematic.started=now();
     }else if(cinematic.phase==='pullback'){
      await io.finishCinematic('overview');if(version!==sceneVersion)return;
-     Object.assign(cinematic,{phase:'reframe',started:now(),remaining:MARS_CINEMATIC.reframeMs});
-     const state=await io.cinematic('reframe',MARS_CINEMATIC.reframeMs/1000);if(version!==sceneVersion)return;
+     Object.assign(cinematic,{phase:'reframe',started:now(),remaining:intro.reframeMs});
+     const state=await io.cinematic('reframe',intro.reframeMs/1000);if(version!==sceneVersion)return;
      camera.fov=state.fov;focusTarget=null;cinematic.started=now();
     }else{await io.finishCinematic('reframe');if(version!==sceneVersion)return;cinematic.phase='cruise';await play();}
    });
   }
-  if(!playing)return;const next=clockFraction();fraction=Math.min(.9999,next);
-    if (next < 1 && pacing.rateAt(next) < liveRate) {
+  if(!playing)return;const next=clockFraction();
+    if(!sampledCruise())fraction=Math.min(.9999,next);
+    if (sampledCruise() && next < pacing.slowStart) {
+      // Report the last applied epoch, not the wall-clock target for a pending write.
+      scene(async()=>{
+        if(!playing||!sampledCruise())return;
+        const applied=Math.min(clockFraction(),pacing.slowStart);
+        await io.cruiseEpoch(first+(last-first)*applied);
+        fraction=applied;
+      });
+      return;
+    }
+    if ((next < 1 || sampledCruise()) && next >= pacing.slowStart && liveRate > pacing.approachRate) {
       scene(async version => {
-        if (version !== sceneVersion || !playing) return;
+        if (version !== sceneVersion || !playing || clockFraction()<pacing.slowStart || liveRate<=pacing.approachRate) return;
         // Change the native clock rate in place. Read back its epoch rather
         // than jumping the rendered planet to a guessed timeline position.
+        // Confirm the bounded boundary before releasing the continuous clock.
+        if(sampledCruise())await io.epoch(first+(last-first)*pacing.slowStart);
         await io.rate(pacing.approachRate);
         const jde = await io.jde();
-        if (version !== sceneVersion || !playing) return;
+        // A queued control has not run yet. Commit the clock change already
+        // sent to native Stellarium so the boundary write cannot repeat.
         const actual = (jde - first) / (last - first);
         startFraction = Math.max(pacing.slowStart, Math.min(1, Number.isFinite(actual) ? actual : next));
         fraction = Math.min(.9999, startFraction);
@@ -144,16 +172,17 @@ export function createNativeMarsPlayer(io,route,{now=()=>performance.now(),inter
   });
  },100);timer?.unref?.();
  return {
-  snapshot(){if(playing)fraction=Math.min(.9999,clockFraction());return snapshot();},
+  snapshot(){if(playing&&!sampledCruise())fraction=Math.min(.9999,clockFraction());return snapshot();},
   command(body){
-   if(!['resize','stars'].includes(body.action))sceneVersion++;
+   const duplicatePlay=body.action==='play'&&(playing||cinematic.running);
+   if(!['play','resize','stars'].includes(body.action))sceneVersion++;
    return enqueue(async()=>{
    let objectInfo;
    const cruiseSeek=io.inPlace&&body.action==='seek'&&cinematic.enabled&&cinematic.phase==='cruise'&&body.fraction<pacing.closeupStart;
    if(!cruiseSeek&&['camera','view','inspect','pick','seek','replay','manual'].includes(body.action))await manual();
    if(body.action==='pause')await pause();
    if(body.action==='prepare')await prepare();
-   if(body.action==='tour'){if(!(cinematic.enabled&&cinematic.phase==='earth'&&!cinematic.running&&fraction===0&&cinematic.remaining===MARS_CINEMATIC.earthHoldMs))await prepare();await play();}
+   if(body.action==='tour'){if(!(cinematic.enabled&&cinematic.phase==='earth'&&!cinematic.running&&fraction===0&&cinematic.remaining===intro.earthHoldMs))await prepare();await play();}
    if(body.action==='seek'){if(cruiseSeek)await pause();await position(body.fraction);}
    if(body.action==='replay')await position(0);
    if(body.action==='resize')await io.resize({width:body.width,height:body.height});
@@ -164,7 +193,7 @@ export function createNativeMarsPlayer(io,route,{now=()=>performance.now(),inter
     const result=body.action==='inspect'?await io.inspect(body):await io.pick(Object.fromEntries(PICK_FIELDS.map(k=>[k,body[k]])),body.animate!==false);
     objectInfo=result.objectInfo;if(result.target){focusTarget=result.target;camera.fov=result.fov;}
    }
-   if(['play','replay'].includes(body.action))await play();
+   if(['play','replay'].includes(body.action)&&!(duplicatePlay&&fraction===1))await play();
    return {...snapshot(),...(objectInfo?{objectInfo}:{})};
    });
   },
@@ -196,6 +225,7 @@ export async function launchNativeMission(route,size,signal,inPlace=null){
  const io={stop,inPlace:Boolean(inPlace),
   async rate(timerate){await request('main/time',{timerate},true);if(Math.abs((await request('main/status')).time.timerate-timerate)>1e-8)throw Error('Native mission clock rate did not match.');},
   async jde(){const s=await request('main/status');return s.time.jday+s.time.deltaT;},
+  async cruiseEpoch(jde){const s=await request('main/status');await request('main/time',{time:jde-s.time.deltaT,timerate:0},true);},
   async epoch(jde){let s=await request('main/status');for(let i=0;i<3;i++){await request('main/time',{time:jde-s.time.deltaT,timerate:0},true);await delay(65,undefined,{signal});s=await request('main/status');}if(Math.abs(s.time.jday+s.time.deltaT-jde)>1e-8)throw Error('Native mission clock readback did not match.');},
   async resize(value){if(inPlace)throw Error('In-place Mars keeps the native window size.');await request('main/window',{w:value.width,h:value.height},true);await delay(100,undefined,{signal});},
   async camera(body){
