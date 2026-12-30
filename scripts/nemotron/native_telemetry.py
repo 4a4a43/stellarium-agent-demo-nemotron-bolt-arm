@@ -80,16 +80,16 @@ def owned_script(port, baseline, window, owners, credential, code, connect=http.
         conn.close()
 
 
-def output_has_receipt(path, key):
+def output_has_receipt(path, key, prefix='HUD_REMOVED_'):
     try:
         with path.open('rb') as log:
             log.seek(max(0, log.seek(0, 2) - 8192))
-            return ('HUD_REMOVED_' + key).encode('ascii') in log.read(8192).splitlines()
+            return (prefix + key).encode('ascii') in log.read(8192).splitlines()
     except OSError:
         return False
 
 
-def label_code(key, font, lines):
+def label_code(key, font, lines, ttl_ms=180000):
     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9]{0,64}', key):
         raise ValueError('Invalid telemetry group identifier')
     if not 8 <= font <= 32 or not 1 <= len(lines) <= 3 or any(len(s) > 58 or '\n' in s for s in lines):
@@ -98,7 +98,7 @@ def label_code(key, font, lines):
     create = ','.join(
         f'LabelMgr.labelScreen({s},Math.max(8,core.getScreenWidth()-{font*24+20}),'
         f'Math.max(8,core.getScreenHeight()-{max(38,2*font+12)}-{(font+5)*(len(rows)-i)}),'
-        f'true,{font},"#fff1ae",false,180000)' for i, s in enumerate(rows))
+        f'true,{font},"#fff1ae",false,{int(ttl_ms)})' for i, s in enumerate(rows))
     update = ''.join(f'LabelMgr.setLabelText({key}[{i}],{s});' for i, s in enumerate(rows))
     return f'if(typeof {key}==="undefined"){{var {key}=[{create}];}}else{{{update}}}'
 
@@ -109,6 +109,9 @@ class NativeTelemetry:
         self.key = 'demoHud' + uuid4().hex
         self.attempted = self.disabled = False
         self.next_update = 0
+        self.keep_on_exit = False
+        self.ttl_ms = 180000
+        self.retain_mars_arrival = lambda _: False
 
     @classmethod
     def from_renderer(cls, runtime, window, baseline):
@@ -130,13 +133,16 @@ class NativeTelemetry:
     def __enter__(self):
         return self
 
-    def update(self, lines, force=False):
+    def update(self, lines, force=False, receipt=False):
         now = time.monotonic()
         if self.disabled or not force and now < self.next_update:
             return False
         self.next_update = now + .9
         try:
-            code = label_code(self.key, self.font, lines() if callable(lines) else lines)
+            code = label_code(self.key, self.font, lines() if callable(lines) else lines, self.ttl_ms)
+            if receipt:
+                code += (f'if({self.key}.length===3 && {self.key}.every(function(id){{return LabelMgr.getLabelShow(id);}}))'
+                         f'{{core.output("HUD_ARRIVAL_{self.key}");}}')
             self.attempted = True
             self.send(code)
         except (OSError, ValueError, RuntimeError, http.client.HTTPException, configparser.Error):
@@ -145,7 +151,11 @@ class NativeTelemetry:
             return False
         return True
 
-    def __exit__(self, *_):
+    def __exit__(self, exc_type, *_):
+        if exc_type is not None or not self.keep_on_exit:
+            self.cleanup()
+
+    def cleanup(self):
         if not self.attempted:
             return
         key = self.key

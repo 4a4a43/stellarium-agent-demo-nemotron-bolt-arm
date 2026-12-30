@@ -1,5 +1,5 @@
 """Play only the already validated mission, on the owned native renderer."""
-import argparse, base64, ctypes, json, runpy, sys, time
+import argparse, base64, ctypes, json, re, runpy, subprocess, sys, time
 from ctypes import wintypes as w
 from datetime import datetime
 from pathlib import Path
@@ -51,6 +51,55 @@ def check_grid():
     if native('stelproperty/list')['GridLinesMgr.galacticGridDisplayed']['value'] is not False:
         raise RuntimeError('Galactic grid is not off.')
 
+def lease_stamp():
+    try:
+        st = (RT/'mars-in-place-recovery.ini').stat()
+        return (st.st_ino, st.st_ctime_ns, st.st_mtime_ns)
+    except FileNotFoundError:
+        return None
+
+
+def retain_arrival(hud, baseline, lines):
+    from native_telemetry import output_has_receipt
+    stamp = lease_stamp()
+    if not stamp or not hud.update(lines, force=True, receipt=True):
+        return False
+    for _ in range(20):
+        if output_has_receipt(RT/'profile/output.txt', hud.key, 'HUD_ARRIVAL_'):
+            try:
+                subprocess.Popen([sys.executable, str(Path(__file__).resolve()), '--arrival-cleanup',
+                                  json.dumps([hud.key, baseline, stamp])],
+                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                 creationflags=subprocess.DETACHED_PROCESS)
+            except OSError:
+                return False
+            return True
+        time.sleep(.05)
+    return False
+
+
+def arrival_cleanup(payload):
+    from native_telemetry import NativeTelemetry
+    key, identity, stamp = json.loads(payload)
+    if not re.fullmatch(r'demoHud[0-9a-f]{32}', key):
+        raise ValueError('Invalid owned label group.')
+    baseline = (identity[0], identity[1], identity[2][0])
+    def current():
+        pid, generation, bounds = window()
+        return pid, generation, bounds[0]
+    deadline = time.monotonic() + 900
+    while time.monotonic() < deadline:
+        if current() != baseline:
+            return
+        if lease_stamp() != tuple(stamp):
+            hud = NativeTelemetry.from_renderer(RT, current, baseline)
+            if not hud.disabled:
+                hud.key, hud.attempted = key, True
+                hud.cleanup()
+            return
+        time.sleep(.4)
+
+
 def main(args):
     data = json.loads(Path(args.response).read_text(encoding='utf-8'))['result']
     if data.get('mission') != 'mars-transfer' or data.get('validation', {}).get('valid') is not True:
@@ -70,6 +119,8 @@ def main(args):
         return
     from native_telemetry import NativeTelemetry
     with NativeTelemetry.from_renderer(RT, window, baseline) as hud:
+        hud.ttl_ms = 900000  # Failsafe only; normal reset clears the owned group immediately.
+        hud.retain_mars_arrival = lambda lines: retain_arrival(hud, baseline, lines)
         play(owner, route, baseline, hud)
 
 def play(owner, route, baseline, hud):
@@ -113,12 +164,21 @@ def play(owner, route, baseline, hud):
             o = native('objects/info?format=json')
             if 'Mars' not in (o.get('name'),o.get('localized-name'),o.get('english-name')):
                 raise RuntimeError('Arrival telemetry complete but native selection did not confirm Mars.')
+            hud.keep_on_exit = hud.retain_mars_arrival([
+                'NEXT STOP: MARS | INTERCEPT',
+                f'Intercept UTC: {route["arrivalUtc"][:19].replace("T", " ")}',
+                f'Flight: {route["days"]} days | Remaining: 0 days',
+            ])
+            print('Arrival HUD verified and retained for handoff.' if hud.keep_on_exit
+                  else 'Arrival HUD could not be verified; using ordinary cleanup.', flush=True)
             print(f'Arrival held: {t["utc"]}; Mars selected; grid off; same window. Fresh visual frame not verified.', flush=True)
             return
         time.sleep(0.65)
     raise RuntimeError('Timed out polling the in-place tour; do not retry or reset automatically.')
 
-if __name__ == '__main__':
+if __name__ == '__main__' and len(sys.argv) == 3 and sys.argv[1] == '--arrival-cleanup':
+    arrival_cleanup(sys.argv[2])
+elif __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('response')
     p.add_argument('--preflight',action='store_true')

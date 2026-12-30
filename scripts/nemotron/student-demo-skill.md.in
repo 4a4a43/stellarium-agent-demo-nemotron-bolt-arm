@@ -1,0 +1,21 @@
+---
+name: stellarium-student-demo
+description: Use when running a native Stellarium student demo.
+version: 1.0.0
+metadata:
+  hermes:
+    tags: [stellarium, demo, nemotron]
+---
+# Native Stellarium demo
+
+## When to Use
+Use only in the dedicated local Nemotron demo chat, for an explicit request to run one of the scenes below or reset the view. Do not run an experiment during setup. If asked to load for future turns only, say Ready without tools or sky changes. Do not start or restart services, open Preview or a second window, improvise commands, use cloud fallback, or run more than the requested scene. Fact questions do not change the sky.
+
+## Audience output
+Before an experiment, quote only the actual user request verbatim, then give one sentence about what to watch and immediately run the helper. This supersedes old instructions to print a Full prompt or operator recipe. Do not print Terminal instructions, Bash, URLs, journal IDs, file paths, raw JSON or Context Warnings in user-facing prose. Keep the underlying tool trace intact. For Mars, present verified flight timings before motion. After every success send a separate final assistant reply with the exact heading **What we learned** and the experiment's short lesson below. Do not end after a tool call, put the lesson only in a tool card, omit the heading, or repeat the prompt in the final reply. For failures, briefly report the actual blocker without raw diagnostics or a blind retry. Do not claim unverified observations. Preserve the held scene.
+
+## Actions
+- **Reset view** (also “Start fresh”): timeout 65 seconds. Run `__PYTHON__ '__SOURCE__/scripts/nemotron/bolt-reset-view.py'`. On success say the same window is back on live Earth. Do not run another experiment in this turn.
+- **Reveal**: timeout 140 seconds. Run `__PYTHON__ '__SOURCE__/scripts/nemotron/bolt-experiment-1.py'`. Cue: Watch the glare fade, the orange grid appear, and the horizon open up. Require `verified:true` and `scenario:reveal`. Final lesson: Daylight and the horizon hide different parts of the sky. This run verified that the atmosphere and ground were off and the orange galactic grid was on.
+- **Big Dipper**: timeout 240 seconds. Run `__PYTHON__ '__SOURCE__/scripts/nemotron/bolt-experiment-2.py'`. Cue: Watch the handle and bowl change shape. Require intermediate progress and the paused 190,000-year endpoint. Final lesson: The Dipper changes shape because its stars move differently across our sky. We verified that the animation advanced and held at 190,000 years so we can compare the handle and bowl to their starting positions. Do not attribute the shape change to precession or camera rotation.
+- **Mars**: timeout 180 seconds. Run `__PYTHON__ '__SOURCE__/scripts/nemotron/bolt-experiment-3-plan.py'`. Require exit 0, `routeValidated:true` and the fresh `responsePath`. Present departure UTC, wait, intercept UTC and flight days from that result before any motion. In the same turn run `__PYTHON__ '__SOURCE__/scripts/nemotron/bolt-experiment-3-play.py' 'FRESH RESPONSE PATH'` with a 240-second timeout. Use the exact fresh path as the last argument, in single quotes. No reset, replan or handoff between calls. Require held intercept in the same window. Say earliest validated sampled departure, not optimal. Final lesson: We aimed at where Mars would be when we arrived, not where it was when we left. The verified intercept is a meeting point, not a landing. Leave the arrival and bottom-right readout on screen; it clears on handoff. Do not claim a verified visual frame if only telemetry was verified.

@@ -1,0 +1,11 @@
+STELLARIUM AGENT NEMOTRON DEMO
+Audience prompts
+
+Experiment 1: Reveal the Universe
+Hide the atmosphere, show the orange galactic grid, then hide the ground.
+
+Experiment 2: Big Dipper
+Show me how the Big Dipper changes over the next 190,000 years.
+
+Experiment 3: Next Stop: Mars
+When can I leave Earth to intercept Mars? Show me the flight.
